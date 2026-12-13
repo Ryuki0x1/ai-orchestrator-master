@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 204" width="840" height="204" fill="none">
+  <title>AI Orchestrator Master — Studio Hero Banner (Dark)</title>
+  <defs>
+    <linearGradient id="bg-dark" x1="0" y1="0" x2="840" y2="204" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#07080b" />
+      <stop offset="55%" stop-color="#0b0d12" />
+      <stop offset="100%" stop-color="#07080b" />
+    </linearGradient>
+    <linearGradient id="silver-ribbon-1" x1="420" y1="-20" x2="860" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d1016" stop-opacity="0" />
+      <stop offset="35%" stop-color="#64748b" stop-opacity="0.18" />
+      <stop offset="58%" stop-color="#e2e8f0" stop-opacity="0.28" />
+      <stop offset="82%" stop-color="#475569" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0d1016" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="silver-ribbon-2" x1="470" y1="10" x2="840" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f1218" stop-opacity="0" />
+      <stop offset="50%" stop-color="#f8fafc" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#0f1218" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="card-clip-dark">
+      <rect x="0.5" y="0.5" width="839" height="203" rx="14" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#card-clip-dark)">
+    <rect width="840" height="204" fill="url(#bg-dark)" />
+
+    <!-- Molten Liquid Silver Studio Ribbons -->
+    <path
+      d="M360 214 C465 130, 540 162, 635 86 C705 28, 770 62, 855 -12 L860 214 Z"
+      fill="url(#silver-ribbon-1)"
+    />
+    <path
+      d="M445 212 C525 162, 598 108, 684 124 C750 136, 794 74, 854 36"
+      stroke="url(#silver-ribbon-2)"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
+    <path
+      d="M398 182 C488 118, 562 142, 648 76 C718 22, 780 48, 846 -6"
+      stroke="rgba(226,232,240,0.12)"
+      stroke-width="1.2"
+      stroke-linecap="round"
+    />
+
+    <!-- Calm 4-Sector Orbital Hub Schematic -->
+    <g transform="translate(738, 76)" opacity="0.88">
+      <circle cx="0" cy="0" r="38" stroke="rgba(148,163,184,0.16)" stroke-width="1" stroke-dasharray="3 4" />
+      <circle cx="0" cy="0" r="22" stroke="rgba(125,211,252,0.22)" stroke-width="1" />
+      <line x1="0" y1="-38" x2="0" y2="38" stroke="rgba(148,163,184,0.16)" stroke-width="1" />
+      <line x1="-38" y1="0" x2="38" y2="0" stroke="rgba(148,163,184,0.16)" stroke-width="1" />
+      <circle cx="0" cy="-38" r="3.2" fill="#7DD3FC">
+        <animate attributeName="opacity" values="0.55;1;0.55" dur="2.8s" begin="0s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="38" cy="0" r="3.2" fill="#94a3b8">
+        <animate attributeName="opacity" values="0.45;0.95;0.45" dur="2.8s" begin="0.7s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="0" cy="38" r="3.2" fill="#7DD3FC">
+        <animate attributeName="opacity" values="0.55;1;0.55" dur="2.8s" begin="1.4s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="-38" cy="0" r="3.2" fill="#94a3b8">
+        <animate attributeName="opacity" values="0.45;0.95;0.45" dur="2.8s" begin="2.1s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="0" cy="0" r="5" fill="#0b0d12" stroke="#7DD3FC" stroke-width="1.8" />
+    </g>
+
+    <!-- Signature 3-Dot Corner Motif -->
+    <circle cx="792" cy="28" r="1.5" fill="#94a3b8" opacity="0.42" />
+    <circle cx="804" cy="28" r="1.5" fill="#94a3b8" opacity="0.24" />
+    <circle cx="804" cy="40" r="1.5" fill="#94a3b8" opacity="0.24" />
+
+    <!-- Layer-0 Geometric Hub Emblem -->
+    <g transform="translate(32, 38)">
+      <rect x="0" y="0" width="64" height="64" rx="14" fill="#12141a" stroke="rgba(255,255,255,0.11)" />
+      <line x1="32" y1="32" x2="18" y2="18" stroke="#64748b" stroke-width="2" stroke-linecap="round" />
+      <line x1="32" y1="32" x2="46" y2="18" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" />
+      <line x1="32" y1="32" x2="18" y2="46" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" />
+      <line x1="32" y1="32" x2="46" y2="46" stroke="#64748b" stroke-width="2" stroke-linecap="round" />
+      <circle cx="18" cy="18" r="3.6" fill="#f1f5f9" />
+      <circle cx="46" cy="18" r="3.6" fill="#f1f5f9" />
+      <circle cx="18" cy="46" r="3.6" fill="#f1f5f9" />
+      <circle cx="46" cy="46" r="3.6" fill="#f1f5f9" />
+      <circle cx="32" cy="32" r="6.2" fill="#0b0d12" stroke="#7DD3FC" stroke-width="2.4" />
+    </g>
+
+    <!-- Primary Typography -->
+    <text x="116" y="62" fill="#f2f2f3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="600" letter-spacing="-0.4">
+      AI Orchestrator Master<tspan fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" dx="12">v1.0.0</tspan>
+    </text>
+    <text x="116" y="88" fill="#9aa1ad" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400">
+      Multi-sector AI Engineering Corporation &#183; Quota-aware T0&#8211;T3 routing &amp; zero-amnesia .t3 OS
+    </text>
+    <text x="116" y="114" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="0.4">
+      4 CORE SECTORS  &#183;  3 OPT-IN PACKS  &#183;  245 TOK L1 OVERHEAD  &#183;  SMART PR GATE
+    </text>
+
+    <!-- Hairline Rule & Quiet System Footer -->
+    <line x1="32" y1="148" x2="808" y2="148" stroke="rgba(255,255,255,0.08)" />
+    <text x="32" y="176" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">
+      T3 CODE &#183; CODEX &#183; CLAUDE CODE &#183; ANTIGRAVITY
+    </text>
+    <text x="808" y="176" text-anchor="end" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">
+      @Ryuki0x1<tspan fill="#64748b" dx="10">&#183;  saishravan.me</tspan>
+    </text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="839" height="203" rx="14" stroke="rgba(255,255,255,0.09)" />
+</svg>

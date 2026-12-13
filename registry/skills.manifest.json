@@ -1,0 +1,247 @@
+{
+  "version": "1.0.0",
+  "description": "Curated, anti-bloat skill manifest for AI Orchestrator Master. External skills are installed selectively per project rather than vendored.",
+  "core_orchestrator_skills": [
+    {
+      "name": "orchestrator-master",
+      "path": "skills/orchestrator-master/SKILL.md",
+      "workspace_path": ".agents/skills/orchestrator-master/SKILL.md",
+      "layer": "Layer 0",
+      "always_install": true
+    },
+    {
+      "name": "sector-research",
+      "path": "skills/sector-research/SKILL.md",
+      "workspace_path": ".agents/skills/sector-research/SKILL.md",
+      "layer": "Sector Playbook",
+      "always_install": true
+    },
+    {
+      "name": "sector-design",
+      "path": "skills/sector-design/SKILL.md",
+      "workspace_path": ".agents/skills/sector-design/SKILL.md",
+      "layer": "Sector Playbook",
+      "always_install": true
+    },
+    {
+      "name": "sector-engineering",
+      "path": "skills/sector-engineering/SKILL.md",
+      "workspace_path": ".agents/skills/sector-engineering/SKILL.md",
+      "layer": "Sector Playbook",
+      "always_install": true
+    },
+    {
+      "name": "sector-qa-security",
+      "path": "skills/sector-qa-security/SKILL.md",
+      "workspace_path": ".agents/skills/sector-qa-security/SKILL.md",
+      "layer": "Independent Gate",
+      "always_install": true
+    },
+    {
+      "name": "skill-auditor",
+      "path": "skills/skill-auditor/SKILL.md",
+      "workspace_path": ".agents/skills/skill-auditor/SKILL.md",
+      "layer": "Governance",
+      "always_install": true
+    }
+  ],
+  "curated_external": {
+    "core_recommended": [
+      {
+        "name": "find-skills",
+        "source": "vercel-labs/skills",
+        "install": "npx skills add vercel-labs/skills --skill find-skills",
+        "sector": "sector-research",
+        "verdict": "CORE",
+        "reason": "Lean meta-router to discover verified skills on skills.sh on demand."
+      },
+      {
+        "name": "impeccable",
+        "source": "impeccable / skills.sh",
+        "install": "npx skills add <impeccable-package> (or search via find-skills)",
+        "sector": "sector-design",
+        "verdict": "CORE",
+        "reason": "Top-tier anti-slop design craft and structured critique/polish workflows."
+      },
+      {
+        "name": "web-design-guidelines",
+        "source": "vercel-labs/agent-skills",
+        "install": "npx skills add vercel-labs/agent-skills --skill web-design-guidelines",
+        "sector": "sector-design",
+        "verdict": "CORE",
+        "reason": "Ultra-lean (~1.2 KB) accessibility, layout, and web UI audit rules."
+      },
+      {
+        "name": "grill-me",
+        "source": "mattpocock/skills",
+        "install": "npx skills add mattpocock/skills --skill grill-me",
+        "sector": "orchestrator-master",
+        "verdict": "CORE",
+        "reason": "Tiny (~157 B) relentless clarification interview before building."
+      },
+      {
+        "name": "tdd",
+        "source": "mattpocock/skills",
+        "install": "npx skills add mattpocock/skills --skill tdd",
+        "sector": "sector-engineering",
+        "verdict": "CORE",
+        "reason": "Compact red-green-refactor discipline (~3.6 KB)."
+      },
+      {
+        "name": "codebase-design",
+        "source": "mattpocock/skills",
+        "install": "npx skills add mattpocock/skills --skill codebase-design",
+        "sector": "sector-engineering",
+        "verdict": "CORE",
+        "reason": "Enforces deep modules and clean boundaries (~6.4 KB)."
+      },
+      {
+        "name": "pr",
+        "source": "mattpocock/skills",
+        "install": "npx skills add mattpocock/skills --skill pr",
+        "sector": "sector-engineering",
+        "verdict": "CORE",
+        "reason": "Structured, high-signal Pull Request descriptions (~4.2 KB)."
+      },
+      {
+        "name": "security-audit",
+        "source": "cloudflare/security-audit-skill / skills.sh",
+        "install": "npx skills add <security-audit-package>",
+        "sector": "sector-qa-security",
+        "verdict": "CORE",
+        "reason": "Adversarial security reconnaissance and trust-boundary audit checklist."
+      },
+      {
+        "name": "agent-browser",
+        "source": "vercel-labs/agent-browser",
+        "install": "npx skills add vercel-labs/agent-browser",
+        "sector": "sector-qa-security",
+        "verdict": "CORE",
+        "reason": "Real browser visual and E2E verification (#2 on skills.sh); skip if T3 preview_* suffices."
+      },
+      {
+        "name": "ponytail",
+        "source": "DietrichGebert/ponytail",
+        "install": "https://github.com/DietrichGebert/ponytail",
+        "sector": "sector-engineering",
+        "verdict": "CORE",
+        "reason": "Strong YAGNI and standard-library-first discipline that cuts bloat."
+      }
+    ],
+    "conditional_by_project": [
+      {
+        "name": "awesome-design-md",
+        "source": "VoltAgent/awesome-design-md",
+        "install": "https://github.com/VoltAgent/awesome-design-md",
+        "trigger": "Copy one brand DESIGN.md per project for fast design tokens",
+        "verdict": "CONDITIONAL"
+      },
+      {
+        "name": "design-mobile-apps",
+        "source": "designed-by-ai/skills",
+        "install": "npx skills add designed-by-ai/skills --skill design-mobile-apps",
+        "trigger": "iOS or Android mobile projects only",
+        "verdict": "CONDITIONAL"
+      },
+      {
+        "name": "react-best-practices",
+        "source": "vercel-labs/agent-skills",
+        "install": "npx skills add vercel-labs/agent-skills --skill react-best-practices",
+        "trigger": "React or Next.js frontend codebases",
+        "verdict": "CONDITIONAL"
+      },
+      {
+        "name": "graphify",
+        "source": "Graphify-Labs/graphify",
+        "install": "https://github.com/Graphify-Labs/graphify",
+        "trigger": "Large multi-repo or legacy codebases needing AST dependency mapping",
+        "verdict": "CONDITIONAL"
+      },
+      {
+        "name": "last30days",
+        "source": "mvanhorn/last30days-skill",
+        "install": "https://github.com/mvanhorn/last30days-skill",
+        "trigger": "Market/sentiment/social intelligence briefs (Reddit, X, HN, GitHub)",
+        "verdict": "CONDITIONAL"
+      },
+      {
+        "name": "socratic-tutor",
+        "source": "janestreet/agent_skills",
+        "install": "https://github.com/janestreet/agent_skills",
+        "trigger": "Deep interactive mentoring beyond built-in Learner Mode",
+        "verdict": "CONDITIONAL"
+      },
+      {
+        "name": "icm-architect",
+        "source": "RinDig/icm-architect",
+        "install": "https://github.com/RinDig/icm-architect",
+        "trigger": "File-tree workflow pipelines inspired by Interpretable Context Methodology",
+        "verdict": "CONDITIONAL"
+      },
+      {
+        "name": "hallmark",
+        "source": "usehallmark / skills.sh",
+        "install": "https://usehallmark.com",
+        "trigger": "Optional aesthetic swap for impeccable when fighting AI landing-page tropes",
+        "verdict": "CONDITIONAL"
+      },
+      {
+        "name": "taste-skill",
+        "source": "uizze.sh / skills.sh",
+        "install": "npx skills add <ui-taste-or-taste-skill>",
+        "trigger": "Optional aesthetic swap for highly stylized experimental marketing pages",
+        "verdict": "CONDITIONAL"
+      },
+      {
+        "name": "ui-ux-pro-max",
+        "source": "skills.sh",
+        "install": "npx skills add <ui-ux-pro-max>",
+        "trigger": "Greenfield palette/typography database lookups only (~3.8 MB asset footprint)",
+        "verdict": "CONDITIONAL"
+      }
+    ],
+    "extension_packs": [
+      {
+        "name": "3d-spatial",
+        "pack_file": "packs/3d-spatial/PACK.md",
+        "tools": ["Sculta", "Three.js / R3F", "Blender MCP"]
+      },
+      {
+        "name": "media-diagrams",
+        "pack_file": "packs/media-diagrams/PACK.md",
+        "tools": ["HyperFrames", "ibelick/skills", "Lemo Opuscar", "Remotion", "webreel", "Archify", "Diagram Design"]
+      },
+      {
+        "name": "appsec-re",
+        "pack_file": "packs/appsec-re/PACK.md",
+        "tools": ["Claude-BugHunter", "REA (morluto/rea)", "BLA (qybaihe/bla)"]
+      }
+    ],
+    "do_not_stack": [
+      {
+        "name": "ECC (everything-claude-code)",
+        "source": "affaan-m/ECC",
+        "verdict": "CONCEPT_ONLY",
+        "reason": "328 skills and 72 agents causes severe context bloat and competing orchestrator loops; cherry-pick single patterns instead."
+      },
+      {
+        "name": "superpowers",
+        "source": "obra/superpowers",
+        "verdict": "CONCEPT_ONLY",
+        "reason": "Opinionated bootstrap loop conflicts with orchestrator-master; core TDD/planning/verification gates are already built into AGENTS.md and core skills."
+      },
+      {
+        "name": "unslop",
+        "source": "community",
+        "verdict": "DROP",
+        "reason": "~32 KB SKILL.md overlaps heavily with impeccable while costing far more tokens."
+      },
+      {
+        "name": "baseline-ui",
+        "source": "community",
+        "verdict": "DROP",
+        "reason": "Lower tier than impeccable/hallmark/frontend-design; superseded by impeccable + web-design-guidelines."
+      }
+    ]
+  }
+}
