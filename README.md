@@ -13,10 +13,10 @@
 
 <p align="center">
   <a href="https://github.com/Ryuki0x1/ai-orchestrator-master/actions/workflows/validate.yml"><img src="https://github.com/Ryuki0x1/ai-orchestrator-master/actions/workflows/validate.yml/badge.svg" alt="Validate CI" /></a>
-  <a href="https://github.com/Ryuki0x1/ai-orchestrator-master/releases/tag/v1.0.0"><img src="https://img.shields.io/github/v/release/Ryuki0x1/ai-orchestrator-master?style=flat-square&amp;label=Release&amp;color=0EA5E9&amp;labelColor=0D1117" alt="Release" /></a>
+  <a href="https://github.com/Ryuki0x1/ai-orchestrator-master/releases/tag/v1.1.0"><img src="https://img.shields.io/github/v/release/Ryuki0x1/ai-orchestrator-master?style=flat-square&amp;label=Release&amp;color=0EA5E9&amp;labelColor=0D1117" alt="Release" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-10B981?style=flat-square&amp;labelColor=0D1117" alt="License: MIT" /></a>
   <a href="./skills/orchestrator-master/SKILL.md"><img src="https://img.shields.io/badge/Format-Agent_Skills-38BDF8?style=flat-square&amp;labelColor=0D1117" alt="Format: Agent Skills" /></a>
-  <a href="./docs/SKILLS_AUDIT.md"><img src="https://img.shields.io/badge/L1_Overhead-~245_tokens-6366F1?style=flat-square&amp;labelColor=0D1117" alt="L1 Overhead ~245 tokens" /></a>
+  <a href="./docs/SKILLS_AUDIT.md"><img src="https://img.shields.io/badge/L1_Overhead-~203_tokens-6366F1?style=flat-square&amp;labelColor=0D1117" alt="L1 Overhead ~203 tokens" /></a>
   <a href="#quick-start"><img src="https://img.shields.io/badge/skills.sh-npx_skills_add-F59E0B?style=flat-square&amp;labelColor=0D1117" alt="skills.sh" /></a>
 </p>
 
@@ -34,7 +34,7 @@
 <tr>
   <td width="33%"><strong>01 / QUOTA-AWARE ROUTING</strong><br />Maps abstract <code>T0&#8211;T3</code> capability tiers to your live accounts so fast models scout, workhorses build, and a read-only senior auditor reviews.</td>
   <td width="33%"><strong>02 / ZERO-AMNESIA <code>.t3</code> OS</strong><br />Keeps <code>HANDOFF.md</code> under 150 lines while isolating deep specs and per-task reports on disk—eliminating telephone-game drift.</td>
-  <td width="33%"><strong>03 / ANTI-BLOAT CURATION</strong><br />All 6 core skills consume ~245 always-on tokens combined. Specialized packs (3D, media, AppSec) cost 0 tokens until activated.</td>
+  <td width="33%"><strong>03 / ANTI-BLOAT CURATION</strong><br />All 5 core skills consume ~203 always-on tokens combined. On-demand rubrics &amp; extension packs (3D, media, AppSec) cost 0 tokens until activated.</td>
 </tr>
 </table>
 
@@ -94,9 +94,9 @@ flowchart LR
         D["sector-design (T1/T2)"]
         E["sector-engineering (T2 Builders)"]
     end
-    subgraph Gate ["3 · Read-Only Gate &amp; PR"]
+    subgraph Gate ["3 · 3-Level Audit Funnel &amp; PR"]
         direction TB
-        AUD["sector-qa-security (T3 Read-Only)"] --> PR["Local Checks &#8594; Fix Loop &#8594; Smart PR"]
+        AUD["Gate 0 (0-tok Scripts) &#8594; Gate 1 (Diff) &#8594; Gate 2 (T3 Read-Only)"] --> PR["Fix Loop &#8594; Smart PR"]
     end
     Onboard --> State --> Build --> Gate
 ```
@@ -105,16 +105,15 @@ flowchart LR
 
 <h2 id="sectors--packs">Core Sectors &amp; Opt-In Extension Packs</h2>
 
-### Core Sectors (`~245` always-on L1 tokens across all 6 skills)
+### Core Sectors (`~203` always-on L1 tokens across all 5 skills)
 
 | Skill | Layer / Role | What It Owns |
 | :--- | :--- | :--- |
 | **[`orchestrator-master`](./skills/orchestrator-master/SKILL.md)** | Layer 0 CEO | Phase 0 onboarding, quota tier routing (`T0&#8211;T3`), Learner Mode toggle, Smart PR Gate |
-| **[`sector-research`](./skills/sector-research/SKILL.md)** | Intelligence | Live doc/SDK verification, UI kit scouting, `.t3/specs/RESEARCH_BRIEF.md` |
+| **[`sector-research`](./skills/sector-research/SKILL.md)** | Intelligence | Live doc/SDK verification, UI kit scouting, `.t3/specs/RESEARCH_BRIEF.md`, on-demand [`skill-auditor`](./skills/sector-research/references/skill-auditor.md) |
 | **[`sector-design`](./skills/sector-design/SKILL.md)** | Design &amp; UX | Anti-slop trio (`impeccable` + `DESIGN.md` + `web-design-guidelines`), visual QA |
 | **[`sector-engineering`](./skills/sector-engineering/SKILL.md)** | Systems &amp; Code | Web, iOS/Android, Desktop/Linux, APIs, DBs, CI/CD (`ponytail` YAGNI + `tdd`) |
-| **[`sector-qa-security`](./skills/sector-qa-security/SKILL.md)** | Independent Gate | Read-only diff &amp; security audit (`T3` sends fixes back to `T2`, never edits code) |
-| **[`skill-auditor`](./skills/skill-auditor/SKILL.md)** | Governance | 5-metric token bloat, overlap, and supply-chain rubric before installing external skills |
+| **[`sector-qa-security`](./skills/sector-qa-security/SKILL.md)** | Risk-Gated Audit | 3-level audit cost funnel: Gate 0 (`0`-tok scripts) &#8594; Gate 1 (diff) &#8594; Gate 2 (`T3` read-only subagent) |
 
 ### Zero-Overhead Extension Packs (`0` tokens until enabled)
 
@@ -128,7 +127,7 @@ flowchart LR
 
 <h2 id="curated-skills-audit">Curated Skills Audit</h2>
 
-Instead of bundling 300+ redundant skills and burning thousands of context tokens every turn, **[`docs/SKILLS_AUDIT.md`](./docs/SKILLS_AUDIT.md)** and **[`registry/skills.manifest.json`](./registry/skills.manifest.json)** evaluate **22 trending skills**, the **5-skill Design Tier List**, and top **`skills.sh` picks**—separating **Core** installs, **Conditional** project tools, **Extension Packs**, and explicit **`do_not_stack`** exclusions (`ECC`, `superpowers`, `unslop`, `baseline-ui`).
+Instead of bundling 300+ redundant skills and burning thousands of context tokens every turn, **[`docs/SKILLS_AUDIT.md`](./docs/SKILLS_AUDIT.md)** and **[`registry/skills.manifest.json`](./registry/skills.manifest.json)** evaluate **23 trending skills &amp; frameworks** (including `NVIDIA/SkillEvaluator`), the **5-skill Design Tier List**, and top **`skills.sh` picks**—keeping only **4** core external recommendations (`find-skills`, `grill-me`, `ponytail`, `impeccable`), moving specialized/audit skills to **Conditional** slots, and explicitly marking **`do_not_stack`** exclusions (`ECC`, `superpowers`, `NVIDIA/SkillEvaluator` skill bundle, `unslop`, `baseline-ui`).
 
 ---
 
@@ -140,23 +139,23 @@ Instead of bundling 300+ redundant skills and burning thousands of context token
 | Harness | Discovery Path | Supported Install |
 | :--- | :--- | :--- |
 | **T3 Code / Antigravity / Codex** | `.agents/skills/` or `skills/` | `npx skills add Ryuki0x1/ai-orchestrator-master` or `install.ps1` / `install.sh` |
-| **Claude Code / Cursor / OpenCode** | `.agents/skills/` + `AGENTS.md` | Project-local installer or `npx skills add` |
+| **Claude Code / Cursor / OpenCode** | `.agents/skills/` or `.claude/skills/` + `AGENTS.md` | `install.ps1 -LinkClaude` / `install.sh --link-claude` or `npx skills add` |
 
 **Windows (PowerShell):**
 ```powershell
-# Project-local install (recommended)
+# Project-local install (recommended; add -LinkClaude for .claude/skills/)
 .\scripts\install.ps1 -TargetDir "C:\path\to\your-project"
 
-# Or install core skills globally
+# Or install core skills globally (supports -LinkCodex, -LinkGemini, -LinkClaude)
 .\scripts\install.ps1 -Global
 ```
 
 **macOS / Linux (Bash):**
 ```bash
-# Project-local install (recommended)
+# Project-local install (recommended; add --link-claude for .claude/skills/)
 ./scripts/install.sh --target /path/to/your-project
 
-# Or install core skills globally
+# Or install core skills globally (supports --link-codex, --link-gemini, --link-claude)
 ./scripts/install.sh --global
 ```
 

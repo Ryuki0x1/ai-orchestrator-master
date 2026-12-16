@@ -21,20 +21,20 @@ function Resolve-RepoPath {
 
 Write-Output "Validating AI Orchestrator Master at: $RepoRoot"
 
-# 1. Validate core skills and token budgets
+# 1. Validate core skills, token budgets, and cross-harness loader rules (0 LLM tokens)
 $skillsRoot = Resolve-RepoPath -Root $RepoRoot -RelPath '.agents/skills'
 $requiredSkills = @(
     'orchestrator-master',
     'sector-research',
     'sector-design',
     'sector-engineering',
-    'sector-qa-security',
-    'skill-auditor'
+    'sector-qa-security'
 )
 
 $totalFrontmatterBytes = 0
 $maxSkillBytes = 12000
-$maxTotalFrontmatterBytes = 2500
+$maxTotalFrontmatterBytes = 2000
+$maxDescriptionChars = 1024
 
 foreach ($skillName in $requiredSkills) {
     $skillPath = Join-Path (Join-Path $skillsRoot $skillName) 'SKILL.md'
@@ -64,10 +64,18 @@ foreach ($skillName in $requiredSkills) {
         if ($declaredName -ne $skillName) {
             $failures.Add("Skill $skillName frontmatter name '$declaredName' does not match folder name")
         }
+        if ($declaredName -notmatch '^[a-z0-9]+(-[a-z0-9]+)*$' -or $declaredName.Length -gt 64) {
+            $failures.Add("Skill $skillName frontmatter name '$declaredName' violates cross-harness kebab-case/length rule")
+        }
     }
 
     if ($frontmatter -notmatch '(?m)^description:\s*(.+)$') {
         $failures.Add("Skill $skillName frontmatter missing 'description'")
+    } else {
+        $desc = $matches[1].Trim()
+        if ($desc.Length -gt $maxDescriptionChars) {
+            $failures.Add("Skill $skillName description exceeds Codex/Copilot 1024-char limit ($($desc.Length) chars)")
+        }
     }
 
     Write-Output ("  [SKILL OK] {0,-22} | {1,5} B | frontmatter: {2,3} B" -f $skillName, $fileItem.Length, $frontmatter.Length)
@@ -78,6 +86,20 @@ if ($totalFrontmatterBytes -gt $maxTotalFrontmatterBytes) {
 } else {
     Write-Output ("  [BUDGET OK] Combined L1 frontmatter: {0} B (~{1} tokens) <= {2} B limit" -f $totalFrontmatterBytes, [Math]::Round($totalFrontmatterBytes / 4), $maxTotalFrontmatterBytes)
 }
+
+# 1b. Cross-harness Unicode hygiene check (bidi overrides & stealth zero-width chars in skills/)
+$stealthPattern = '[\u200B-\u200D\u202A-\u202E\u2066-\u2069]'
+$skillMdFiles = Get-ChildItem -LiteralPath $skillsRoot -Recurse -File -Filter '*.md'
+$hygieneCount = 0
+foreach ($md in $skillMdFiles) {
+    $content = Get-Content -LiteralPath $md.FullName -Raw -Encoding UTF8
+    if ($content -match $stealthPattern) {
+        $failures.Add("Unicode hygiene violation (hidden bidi/zero-width char) in: $($md.FullName)")
+    } else {
+        $hygieneCount++
+    }
+}
+Write-Output "  [HARNESS OK] Cross-harness name/description limits & Unicode hygiene passed ($hygieneCount markdown file(s))"
 
 # 2. Validate JSON manifest
 $manifestPath = Resolve-RepoPath -Root $RepoRoot -RelPath 'registry/skills.manifest.json'
@@ -90,10 +112,13 @@ if (-not (Test-Path -LiteralPath $manifestPath)) {
         if (-not $manifestObj.version) {
             $failures.Add("Manifest missing 'version' field")
         }
-        if (-not $manifestObj.core_orchestrator_skills -or $manifestObj.core_orchestrator_skills.Count -lt 6) {
-            $failures.Add("Manifest missing expected core_orchestrator_skills entries")
+        if (-not $manifestObj.core_orchestrator_skills -or $manifestObj.core_orchestrator_skills.Count -ne 5) {
+            $failures.Add("Manifest expected 5 core_orchestrator_skills entries, found $($manifestObj.core_orchestrator_skills.Count)")
         }
-        Write-Output "  [MANIFEST OK] registry/skills.manifest.json parsed cleanly (v$($manifestObj.version))"
+        if ($manifestObj.curated_external.core_recommended.Count -gt 5) {
+            $failures.Add("Manifest core_recommended exceeds anti-bloat cap of 5 (found $($manifestObj.curated_external.core_recommended.Count))")
+        }
+        Write-Output "  [MANIFEST OK] registry/skills.manifest.json parsed cleanly (v$($manifestObj.version), $($manifestObj.core_orchestrator_skills.Count) core / $($manifestObj.curated_external.core_recommended.Count) recommended)"
     } catch {
         $failures.Add("Invalid JSON in registry/skills.manifest.json: $($_.Exception.Message)")
     }
@@ -106,6 +131,7 @@ $requiredPaths = @(
     'README.md',
     'prompts/BOOTSTRAP_PROMPT.md',
     'docs/SKILLS_AUDIT.md',
+    'skills/sector-research/references/skill-auditor.md',
     'packs/3d-spatial/PACK.md',
     'packs/media-diagrams/PACK.md',
     'packs/appsec-re/PACK.md',

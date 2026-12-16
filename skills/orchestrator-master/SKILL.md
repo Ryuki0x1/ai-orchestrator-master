@@ -52,8 +52,10 @@ Every subagent prompt MUST include:
 2. Exact target file paths, interface contracts, acceptance criteria, and verification commands.
 3. Requirement to write its structured report to `.t3/handoffs/T-XX.md` (`Status`, `Files Changed`, `Contracts Exposed`, `Verification Run`, `Known Edge Cases / Next Notes`) and return a concise `<15`-line summary.
 
-### Phase 3: Independent Verification, Read-Only Audit & Merge
-1. **Local Verification:** After builders complete, run tests, linters, type-checks, or browser/visual checks yourself and record outputs.
-2. **Read-Only Senior Review Gate (`sector-qa-security`):** Dispatch a fresh `T3` reviewer (e.g., `gpt-6.2-sol` @ `high`/`xhigh`) to audit combined diffs against `.t3/HANDOFF.md` and `.t3/specs/`.
-   - **If `CHANGES_REQUESTED`:** Log findings in `.t3/handoffs/REVIEWS.md` and route targeted fixes back to a `T2` Engineering builder. Never let the reviewer rewrite code. Re-verify after fixes.
+### Phase 3: Risk-Gated Verification, Audit Funnel & Merge
+Avoid wasting LLM tokens on mechanical checks or spawning heavy `T3` subagents for low-risk edits. Route every change through the **3-Level Audit Cost Funnel**:
+1. **Gate 0 — Deterministic Checks (`0` LLM tokens, Always):** Run tests, linters, type-checks, builds, and static validators (e.g., `scripts/validate-skills.ps1`) locally after the final edit. Never spend `T3` reasoning tokens checking syntax, formatting, or static secrets.
+2. **Gate 1 — Scoped Diff Check (Low-Cost):** For standard multi-file features *without* auth, DB migration, payment, concurrency, or public API risk, run a single concise `git diff` review against acceptance criteria (no full-repo reload, no stacked external audit skills).
+3. **Gate 2 — Independent `T3` Read-Only Subagent (`sector-qa-security`):** Reserve full `T3` subagent audits (e.g., `gpt-6.2-sol` @ `high`/`xhigh`) for high-risk surfaces: auth/permissions, DB migrations, secrets/crypto, concurrency/state machines, public API contracts, multi-worktree merges, or release PRs.
+   - **If `CHANGES_REQUESTED`:** Log findings in `.t3/handoffs/REVIEWS.md` and route targeted fixes back to a `T2` Engineering builder. Never let the reviewer rewrite code. Re-verify via Gate 0 after fixes.
    - **If `APPROVE`:** Update `.t3/HANDOFF.md`, summarize PR status (or local branch merge readiness), and recommend merging via PR when ready.

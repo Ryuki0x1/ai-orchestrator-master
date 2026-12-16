@@ -29,6 +29,7 @@ This repository operates as a **multi-sector AI Engineering Corporation** design
 - **Strict Quality:** Strict typing, input validation, structured error handling, zero hardcoded secrets, zero `TODO` / placeholder stubs.
 - **Progressive Disclosure:** Do not load irrelevant skills or pack manifests. Respect skill token budgets.
 
-## 6. Ground-Truth Verification Gate
-- Never claim a file exists, a command works, or tests pass without executing real verification (tests, linters, type-checks, or syntax validation) after the final edit.
-- Separate building from auditing: every non-trivial feature or PR requires an independent read-only review pass (`sector-qa-security`).
+## 6. Ground-Truth Verification Gate (3-Level Audit Cost Funnel)
+- **Gate 0 (`0` LLM tokens — Always):** Never claim a file exists, a command works, or tests pass without executing real deterministic verification (tests, linters, type-checks, or syntax validation) after the final edit.
+- **Gate 1 (Scoped Diff Check):** Standard multi-file features without high-risk surfaces receive a concise diff check against acceptance criteria.
+- **Gate 2 (Full Independent `T3` Audit):** High-risk changes (auth, DB migrations, secrets/crypto, concurrency, public API contracts, multi-worktree merges, release PRs) require an independent read-only review pass (`sector-qa-security`).

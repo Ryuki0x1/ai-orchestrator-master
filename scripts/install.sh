@@ -15,6 +15,7 @@ GLOBAL_MODE=0
 FORCE_MODE=0
 LINK_CODEX=0
 LINK_GEMINI=0
+LINK_CLAUDE=0
 
 usage() {
   cat <<'EOF'
@@ -23,6 +24,7 @@ Usage: install.sh [OPTIONS]
   --global         Install core skills into ~/.agents/skills
   --link-codex     With --global, also copy into ~/.codex/skills
   --link-gemini    With --global, also copy into ~/.gemini/config/skills
+  --link-claude    Also copy into .claude/skills (or ~/.claude/skills with --global)
   --force          Overwrite existing skill/template files
   -h, --help       Show this help
 EOF
@@ -44,6 +46,10 @@ while [[ $# -gt 0 ]]; do
       ;;
     --link-gemini)
       LINK_GEMINI=1
+      shift
+      ;;
+    --link-claude)
+      LINK_CLAUDE=1
       shift
       ;;
     --force)
@@ -87,12 +93,18 @@ if [[ "$GLOBAL_MODE" -eq 1 ]]; then
   if [[ "$LINK_GEMINI" -eq 1 ]]; then
     copy_skills "$HOME/.gemini/config/skills"
   fi
+  if [[ "$LINK_CLAUDE" -eq 1 ]]; then
+    copy_skills "$HOME/.claude/skills"
+  fi
   echo "Global installation complete."
   exit 0
 fi
 
 mkdir -p "$TARGET_DIR"
 copy_skills "$TARGET_DIR/.agents/skills"
+if [[ "$LINK_CLAUDE" -eq 1 ]]; then
+  copy_skills "$TARGET_DIR/.claude/skills"
+fi
 
 if [[ -d "$SOURCE_TEMPLATES" ]]; then
   mkdir -p "$TARGET_DIR/.t3"

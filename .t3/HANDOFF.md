@@ -1,31 +1,33 @@
 # Project Handoff & Executive State Ledger (`.t3/HANDOFF.md`)
 
 ## 1. North Star Goal
-- **Objective:** Build and publish **AI Orchestrator Master (`v1.0.0`)** at `https://github.com/Ryuki0x1/ai-orchestrator-master` — a lean, anti-bloat multi-sector AI Engineering Corporation skill pack, `.t3/` Project OS, curated `skills.sh` audit, adaptive studio branding, and one-shot GitHub bootstrapper.
-- **Current Phase:** `v1.0.0` Published on GitHub (`Ryuki0x1/ai-orchestrator-master`)
-- **Active Branch / PR:** `main` (`v1.0.0`)
+- **Objective:** Maintain and evolve **AI Orchestrator Master (`v1.1.0`)** at `https://github.com/Ryuki0x1/ai-orchestrator-master` — a lean, anti-bloat multi-sector AI Engineering Corporation skill pack, `.t3/` Project OS, curated `skills.sh` audit, adaptive studio branding, and one-shot GitHub bootstrapper.
+- **Current Phase:** `v1.1.0` Anti-Audit-Bloat & Cross-Harness Release
+- **Active Branch / PR:** `main` (`v1.1.0`)
 - **Next Unfinished Task:** v1.5 Extension Pack deep workflows (Sculta/Blender recipes & automated multi-harness sync).
 
 ## 2. Spec & Artifact Index
 - **Agent Governance:** `AGENTS.md`
 - **Orchestrator Config:** `.t3/ORCHESTRATOR_CONFIG.md`
-- **Canonical & Workspace Skills:** `skills/` & `.agents/skills/` (byte-for-byte parity)
+- **Canonical & Workspace Skills:** `skills/` & `.agents/skills/` (5 core skills, `~203` L1 tokens, byte-for-byte parity)
+- **On-Demand Skill Auditor:** `skills/sector-research/references/skill-auditor.md` (`0` L1 tokens)
 - **Studio Assets:** `assets/banner-dark.svg`, `assets/banner-light.svg`, `assets/footer-dark.svg`, `assets/footer-light.svg`
-- **Curated Skill Registry:** `registry/skills.manifest.json`
-- **Public Skills Audit:** `docs/SKILLS_AUDIT.md`
+- **Curated Skill Registry:** `registry/skills.manifest.json` (`v1.1.0`: 5 core / 4 recommended)
+- **Public Skills Audit:** `docs/SKILLS_AUDIT.md` (23 evaluated skills including `NVIDIA/SkillEvaluator`)
 - **One-Shot Bootstrap Prompt:** `prompts/BOOTSTRAP_PROMPT.md`
 - **Extension Packs:** `packs/3d-spatial/PACK.md`, `packs/media-diagrams/PACK.md`, `packs/appsec-re/PACK.md`
 - **Template OS:** `templates/.t3/`
 
 ## 3. Locked Decisions & Guardrails
-- **v1.0.0 Scope:** Dual-path skills (`skills/` + `.agents/skills/`), 4 Core Sectors + `skill-auditor` + Learner Mode toggle, 3 zero-overhead Extension Packs (`3d-spatial`, `media-diagrams`, `appsec-re`), Smart Risk-Based Git/PR Gate, public `docs/SKILLS_AUDIT.md`, adaptive dark/light SVGs, and gitignored `.t3/local-audit/` + `Master Prompts/`.
-- **Verification Gate:** `scripts/validate-skills.ps1` (YAML frontmatter, L1/L2 token budgets, SVG XML check, dual-path parity, manifest JSON, required artifacts, privacy lint) + PowerShell 5.1 AST syntax parse + installer smoke test.
+- **v1.1.0 Scope:** 5 Core Skills (`~203` L1 tokens) with `skill-auditor` demoted to L3 on-demand, 3-Level Audit Cost Funnel (Gate 0 deterministic `0`-tok scripts -> Gate 1 diff -> Gate 2 high-risk `T3` subagent), slimmed 4-item `core_recommended` manifest, cross-harness loader & Unicode checks in `validate-skills.ps1`, and `.claude/skills` (`-LinkClaude` / `--link-claude`) installer support.
+- **Verification Gate:** `scripts/validate-skills.ps1` (YAML frontmatter, L1/L2 token budgets, 1,024-char Codex/Copilot description limit, Unicode hygiene, SVG XML, dual-path parity, manifest JSON, required artifacts, privacy lint) + PowerShell 5.1 AST syntax parse + installer smoke test.
 
 ## 4. Task Board
 | ID | Deliverable | Status | Notes |
 | :--- | :--- | :--- | :--- |
-| `T-01` | Canonical `skills/` Mirror & Installers/Manifest Sync | `DONE` | Enables `npx skills add Ryuki0x1/ai-orchestrator-master` |
-| `T-02` | Adaptive Dark/Light Studio SVGs (`assets/*`) | `DONE` | `banner-dark/light.svg` + `footer-dark/light.svg` |
-| `T-03` | Elevated `README.md`, `BOOTSTRAP_PROMPT.md`, `LICENSE` | `DONE` | Harmonized 6 badges + collapsible install details |
-| `T-04` | Validator Extension & Local Verification | `DONE` | SVG XML, `skills/` parity, PS 5.1, privacy lint |
-| `T-05` | Git Commit, GitHub Repo + Topics, `v1.0.0` Tag & Release | `DONE` | Published to `Ryuki0x1/ai-orchestrator-master` |
+| `T-01`..`T-05` | `v1.0.0` Core Architecture, Studio Assets & GitHub Release | `DONE` | Published `b2b2c92` (`v1.0.0`) |
+| `T-06` | Demote `skill-auditor` to L3 (`sector-research/references/`) | `DONE` | Cut L1 overhead `979 B` -> `812 B` (`~203` tok) |
+| `T-07` | 3-Level Audit Cost Funnel (`Gate 0 / 1 / 2`) | `DONE` | Updated `AGENTS.md`, `orchestrator-master`, `sector-qa-security` |
+| `T-08` | Slim `core_recommended` (10 -> 4) + `NVIDIA/SkillEvaluator` Audit | `DONE` | Updated `skills.manifest.json` & `docs/SKILLS_AUDIT.md` |
+| `T-09` | Zero-Token Cross-Harness Checks & Claude `.claude/skills` Support | `DONE` | Upgraded `validate-skills.ps1`, `install.ps1`, `install.sh` |
+| `T-10` | Full Validation, Commit, Tag & GitHub Release `v1.1.0` | `DONE` | Published to `Ryuki0x1/ai-orchestrator-master` |

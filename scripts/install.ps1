@@ -4,7 +4,8 @@ param(
     [switch]$Global,
     [switch]$Force,
     [switch]$LinkCodex,
-    [switch]$LinkGemini
+    [switch]$LinkGemini,
+    [switch]$LinkClaude
 )
 
 $ErrorActionPreference = 'Stop'
@@ -89,6 +90,10 @@ if ($Global) {
         $geminiSkills = Join-Path $env:USERPROFILE '.gemini\config\skills'
         Copy-SkillFolders -FromRoot $SourceSkills -ToRoot $geminiSkills -OverwriteExisting:$Force
     }
+    if ($LinkClaude) {
+        $claudeSkills = Join-Path $env:USERPROFILE '.claude\skills'
+        Copy-SkillFolders -FromRoot $SourceSkills -ToRoot $claudeSkills -OverwriteExisting:$Force
+    }
     Write-Output "Global installation complete. To scaffold .t3/ in a project, re-run without -Global inside that repo."
     exit 0
 }
@@ -100,6 +105,11 @@ $ResolvedTarget = (Resolve-Path -LiteralPath $TargetDir).Path
 
 $destSkills = Join-Path $ResolvedTarget '.agents\skills'
 Copy-SkillFolders -FromRoot $SourceSkills -ToRoot $destSkills -OverwriteExisting:$Force
+
+if ($LinkClaude) {
+    $destClaudeSkills = Join-Path $ResolvedTarget '.claude\skills'
+    Copy-SkillFolders -FromRoot $SourceSkills -ToRoot $destClaudeSkills -OverwriteExisting:$Force
+}
 
 if (Test-Path -LiteralPath $SourceTemplates) {
     $destT3 = Join-Path $ResolvedTarget '.t3'

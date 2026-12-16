@@ -86,13 +86,13 @@
 
     <!-- Primary Typography -->
     <text x="116" y="62" fill="#f2f2f3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="600" letter-spacing="-0.4">
-      AI Orchestrator Master<tspan fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" dx="12">v1.0.0</tspan>
+      AI Orchestrator Master<tspan fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" dx="12">v1.1.0</tspan>
     </text>
     <text x="116" y="88" fill="#9aa1ad" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400">
       Multi-sector AI Engineering Corporation &#183; Quota-aware T0&#8211;T3 routing &amp; zero-amnesia .t3 OS
     </text>
     <text x="116" y="114" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="0.4">
-      4 CORE SECTORS  &#183;  3 OPT-IN PACKS  &#183;  245 TOK L1 OVERHEAD  &#183;  SMART PR GATE
+      4 CORE SECTORS  &#183;  3 OPT-IN PACKS  &#183;  203 TOK L1 OVERHEAD  &#183;  3-GATE AUDIT FUNNEL
     </text>
 
     <!-- Hairline Rule & Quiet System Footer -->

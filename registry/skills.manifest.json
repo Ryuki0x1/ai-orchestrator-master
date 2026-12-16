@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Curated, anti-bloat skill manifest for AI Orchestrator Master. External skills are installed selectively per project rather than vendored.",
   "core_orchestrator_skills": [
     {
@@ -14,7 +14,10 @@
       "path": "skills/sector-research/SKILL.md",
       "workspace_path": ".agents/skills/sector-research/SKILL.md",
       "layer": "Sector Playbook",
-      "always_install": true
+      "always_install": true,
+      "on_demand_references": [
+        "skills/sector-research/references/skill-auditor.md"
+      ]
     },
     {
       "name": "sector-design",
@@ -36,13 +39,6 @@
       "workspace_path": ".agents/skills/sector-qa-security/SKILL.md",
       "layer": "Independent Gate",
       "always_install": true
-    },
-    {
-      "name": "skill-auditor",
-      "path": "skills/skill-auditor/SKILL.md",
-      "workspace_path": ".agents/skills/skill-auditor/SKILL.md",
-      "layer": "Governance",
-      "always_install": true
     }
   ],
   "curated_external": {
@@ -56,22 +52,6 @@
         "reason": "Lean meta-router to discover verified skills on skills.sh on demand."
       },
       {
-        "name": "impeccable",
-        "source": "impeccable / skills.sh",
-        "install": "npx skills add <impeccable-package> (or search via find-skills)",
-        "sector": "sector-design",
-        "verdict": "CORE",
-        "reason": "Top-tier anti-slop design craft and structured critique/polish workflows."
-      },
-      {
-        "name": "web-design-guidelines",
-        "source": "vercel-labs/agent-skills",
-        "install": "npx skills add vercel-labs/agent-skills --skill web-design-guidelines",
-        "sector": "sector-design",
-        "verdict": "CORE",
-        "reason": "Ultra-lean (~1.2 KB) accessibility, layout, and web UI audit rules."
-      },
-      {
         "name": "grill-me",
         "source": "mattpocock/skills",
         "install": "npx skills add mattpocock/skills --skill grill-me",
@@ -80,55 +60,65 @@
         "reason": "Tiny (~157 B) relentless clarification interview before building."
       },
       {
-        "name": "tdd",
-        "source": "mattpocock/skills",
-        "install": "npx skills add mattpocock/skills --skill tdd",
-        "sector": "sector-engineering",
-        "verdict": "CORE",
-        "reason": "Compact red-green-refactor discipline (~3.6 KB)."
-      },
-      {
-        "name": "codebase-design",
-        "source": "mattpocock/skills",
-        "install": "npx skills add mattpocock/skills --skill codebase-design",
-        "sector": "sector-engineering",
-        "verdict": "CORE",
-        "reason": "Enforces deep modules and clean boundaries (~6.4 KB)."
-      },
-      {
-        "name": "pr",
-        "source": "mattpocock/skills",
-        "install": "npx skills add mattpocock/skills --skill pr",
-        "sector": "sector-engineering",
-        "verdict": "CORE",
-        "reason": "Structured, high-signal Pull Request descriptions (~4.2 KB)."
-      },
-      {
-        "name": "security-audit",
-        "source": "cloudflare/security-audit-skill / skills.sh",
-        "install": "npx skills add <security-audit-package>",
-        "sector": "sector-qa-security",
-        "verdict": "CORE",
-        "reason": "Adversarial security reconnaissance and trust-boundary audit checklist."
-      },
-      {
-        "name": "agent-browser",
-        "source": "vercel-labs/agent-browser",
-        "install": "npx skills add vercel-labs/agent-browser",
-        "sector": "sector-qa-security",
-        "verdict": "CORE",
-        "reason": "Real browser visual and E2E verification (#2 on skills.sh); skip if T3 preview_* suffices."
-      },
-      {
         "name": "ponytail",
         "source": "DietrichGebert/ponytail",
         "install": "https://github.com/DietrichGebert/ponytail",
         "sector": "sector-engineering",
         "verdict": "CORE",
         "reason": "Strong YAGNI and standard-library-first discipline that cuts bloat."
+      },
+      {
+        "name": "impeccable",
+        "source": "impeccable / skills.sh",
+        "install": "npx skills add <impeccable-package> (or search via find-skills)",
+        "sector": "sector-design",
+        "verdict": "CORE",
+        "reason": "Top-tier anti-slop design craft and structured critique/polish workflows (install for UI projects only)."
       }
     ],
     "conditional_by_project": [
+      {
+        "name": "web-design-guidelines",
+        "source": "vercel-labs/agent-skills",
+        "install": "npx skills add vercel-labs/agent-skills --skill web-design-guidelines",
+        "trigger": "Web UI polish & accessibility audit passes only (~1.2 KB)",
+        "verdict": "CONDITIONAL"
+      },
+      {
+        "name": "tdd",
+        "source": "mattpocock/skills",
+        "install": "npx skills add mattpocock/skills --skill tdd",
+        "trigger": "Projects enforcing strict red-green-refactor test-first workflows (~3.6 KB)",
+        "verdict": "CONDITIONAL"
+      },
+      {
+        "name": "codebase-design",
+        "source": "mattpocock/skills",
+        "install": "npx skills add mattpocock/skills --skill codebase-design",
+        "trigger": "Multi-module architecture refactors needing deep module boundaries (~6.4 KB)",
+        "verdict": "CONDITIONAL"
+      },
+      {
+        "name": "pr",
+        "source": "mattpocock/skills",
+        "install": "npx skills add mattpocock/skills --skill pr",
+        "trigger": "Teams wanting structured Pull Request descriptions (~4.2 KB)",
+        "verdict": "CONDITIONAL"
+      },
+      {
+        "name": "security-audit",
+        "source": "cloudflare/security-audit-skill / skills.sh",
+        "install": "npx skills add <security-audit-package>",
+        "trigger": "Gate 2 high-risk security reviews (auth, payments, public APIs) — avoid stacking with other audit skills",
+        "verdict": "CONDITIONAL"
+      },
+      {
+        "name": "agent-browser",
+        "source": "vercel-labs/agent-browser",
+        "install": "npx skills add vercel-labs/agent-browser",
+        "trigger": "Browser E2E/visual verification when native T3 preview_* tools are unavailable",
+        "verdict": "CONDITIONAL"
+      },
       {
         "name": "awesome-design-md",
         "source": "VoltAgent/awesome-design-md",
@@ -218,6 +208,12 @@
       }
     ],
     "do_not_stack": [
+      {
+        "name": "NVIDIA/SkillEvaluator (as an agent skill)",
+        "source": "NVIDIA/SkillEvaluator",
+        "verdict": "CONCEPT_ONLY",
+        "reason": "Bundled SKILL.md is 19.2 KB (~4,800 L2 tokens) with 621 B L1 frontmatter. Do not install as an always-on agent skill; run its CLI Tier 1 checks (`--tiers 1 --no-llm` / `harness-check`) at 0 LLM tokens in CI or dev time only."
+      },
       {
         "name": "ECC (everything-claude-code)",
         "source": "affaan-m/ECC",

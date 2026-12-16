@@ -13,7 +13,7 @@ Modern agent harnesses (T3 Code, Codex, Claude Code, Antigravity) load skills in
 
 ---
 
-## 2. Full Audit of Your 22 Evaluated Skills
+## 2. Full Audit of 23 Evaluated Skills & Frameworks
 
 | # | Skill | Source | Primary Domain | Size / Load Risk | Overlap Check | Verdict | Notes & Placement |
 | :-: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -39,6 +39,9 @@ Modern agent harnesses (T3 Code, Codex, Claude Code, Antigravity) load skills in
 | 20 | **Taste Skill** | `taste-skill` / `uizze.sh` | Stylized Aesthetic UI | Modular sub-skills | Swap for `impeccable` | **CONDITIONAL (Swap)** | Great for bold editorial/minimalist/brutalist landing pages (`ui-taste` at ~1.2M installs). Choose one primary aesthetic skill per project. |
 | 21 | **Graphify** | `Graphify-Labs/graphify` | Local AST Code Graph | Medium + local parser | Complements `sector-research` | **CONDITIONAL** | Tree-sitter AST knowledge graph across codebases, SQL, and docs without vector DB overhead. High ROI on large/legacy repos; skip on small greenfield builds. |
 | 22 | **BLA (Blind LLM Agents)** | `qybaihe/bla` | Anti-RE Build Hardening | Medium + MCP | Complements `REA` | **EXTENSION_PACK** | Closed-loop hardening of build outputs (`dist/`/`build/`, JS/TS, Electron, WASM, DEX) with runtime equivalence checks. Belongs in `packs/appsec-re`. |
+| 23 | **NVIDIA SkillEvaluator** | `NVIDIA/SkillEvaluator` | Skill CI & Benchmarking | **Heavy Skill** (`621 B` L1 / `19.2 KB` L2) + Docker Tier 3 | Overlaps `skill-auditor` & `validate-skills.ps1` | **CONCEPT_ONLY (CLI/CI Only)** | **Do not install as an agent skill.** Tier 1 (`skillevaluator validate --tiers 1 --no-llm` & `harness-check`) costs **0 LLM tokens** and catches real mechanical issues (Gitleaks, Bandit, 1,024-char Codex/Copilot limits, `.claude/skills` paths). Tier 3 live Docker eval is slow/expensive—use only for major benchmark runs. |
+
+> **Anti-Audit-Bloat Rule (`v1.1.0`):** Never stack multiple always-on audit skills. Deterministic checks (lint, type-check, static validators, `validate-skills.ps1`) cost **0 LLM tokens** and run first (Gate 0); `skill-auditor` lives on-demand inside `sector-research/references/skill-auditor.md` (0 L1 tokens); and full `T3` subagent reviews (Gate 2) are reserved strictly for high-risk surfaces.
 
 ---
 
