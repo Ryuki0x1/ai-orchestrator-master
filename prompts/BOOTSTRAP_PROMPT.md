@@ -39,9 +39,6 @@ Follow this exact onboarding and optimization sequence BEFORE writing project co
    Once I approve:
    - Run the installer (`scripts/install.ps1` on Windows or `scripts/install.sh` on macOS/Linux) for the approved scope, plus only the approved project-relevant external skills.
    - Write our locked decisions into `.t3/ORCHESTRATOR_CONFIG.md` and initialize `.t3/HANDOFF.md`.
+   - Initialize or resume `.t3/PROJECT_READINESS.md` with the delivery target, user outcome, negative control and required checks. Preserve existing decisions.
    - Activate `.agents/skills/orchestrator-master/SKILL.md` and start **Phase 1 (Research & Architecture Spec)** for my project goal.
 ```
-
-## Engineering readiness
-
-Start with `.t3/PROJECT_READINESS.md` at kickoff. Define the user outcome, negative control, delivery target and checks for every shipped interface. Record evidence and gaps at each milestone and before release. Preserve prior decisions on resume. The template ships with the project installers.

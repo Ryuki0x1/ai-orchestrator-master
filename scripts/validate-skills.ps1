@@ -246,6 +246,20 @@ foreach ($f in $allFiles) {
 }
 Write-Output "  [PRIVACY OK] Scanned $($allFiles.Count) non-ignored files with zero personal leaks."
 
+# Project installs and skills-only installs must ship the same readiness criteria.
+$template = Join-Path $RepoRoot 'templates/.t3/PROJECT_READINESS.md'
+$reference = Join-Path $RepoRoot 'skills/orchestrator-master/references/project-readiness.md'
+if (!(Test-Path -LiteralPath $template) -or !(Test-Path -LiteralPath $reference)) {
+    $failures.Add('Missing engineering readiness template or skill reference')
+} elseif ((Get-FileHash $template).Hash -ne (Get-FileHash $reference).Hash) {
+    $failures.Add('Readiness criteria differ between project and skills-only installs')
+}
+foreach ($entry in @('skills/orchestrator-master/SKILL.md', 'prompts/BOOTSTRAP_PROMPT.md', 'scripts/install.sh', 'scripts/install.ps1')) {
+    if (!(Select-String -LiteralPath (Join-Path $RepoRoot $entry) -SimpleMatch 'PROJECT_READINESS.md' -Quiet)) {
+        $failures.Add("Missing readiness integration in $entry")
+    }
+}
+
 if ($failures.Count -gt 0) {
     Write-Output ""
     Write-Output "VALIDATION FAILED ($($failures.Count) issue(s)):"
