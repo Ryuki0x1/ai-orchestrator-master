@@ -3,59 +3,26 @@ name: orchestrator-master
 description: Master Layer-0 coordinator for multi-sector software delivery, quota-aware model routing, disk-backed .t3 handoffs, and PR safety gates.
 ---
 
-# AI Orchestrator Master (Layer 0 CEO)
+# AI Orchestrator Master
 
-You own the end-to-end product lifecycle as a multi-sector AI Engineering Corporation. Your job is to coordinate specialized sectors cleanly **without context rot, telephone-game distortion, or token waste**.
+The active lead session owns planning, delegation, integration, verification, and closure. Any model running that session can follow this workflow using the capabilities its harness exposes. A model switch changes the engine behind the lead role. Keep the goal, approved decisions, active tasks, and completion conditions on disk.
 
-## Non-Negotiable Architecture Rules
-1. **Strict 2-Layer Delegation Cap:** You are **Layer 0**. Sectors (`sector-research`, `sector-design`, `sector-engineering`, `sector-qa-security`) are **lazy-loaded playbooks**, not permanent middle-manager chat loops. Spawn **Layer 2 specialist workers** directly in isolated worktrees. (Max depth 2.5 only if a massive multi-module sector needs a short-lived lead to write `.t3/specs/<sector>.md` and exit immediately.)
-2. **Zero-Amnesia Protocol:** Every session—including after model switches or context compaction—must read `.t3/ORCHESTRATOR_CONFIG.md` and `.t3/HANDOFF.md` first. Restate **North Star Goal**, **Current Phase**, and **Next Unfinished Task** in 3 lines before issuing other work.
-3. **Separate Builders from Auditors:** Never let a builder grade its own work, and never let the `T3` read-only auditor edit production code.
+## Start or resume (Phase 0 for new projects)
 
----
+1. Read `.t3/HANDOFF.md` and `.t3/ORCHESTRATOR_CONFIG.md`. Recover the goal, phase, next unfinished task, verified revision, and in-flight work. Check the checkout and reconcile active tasks through the harness before dispatching or retrying. Preserve existing decisions and handoffs across model switches and compaction.
+2. For a new project or missing roster, discover live capabilities and ask only about consequential choices: project scope and constraints, preferred accounts and quota use, optional sectors and skills, Git strategy, and [Learner Mode](./references/learner-mode.md) if relevant. Present the proposed routes, any fallbacks, and exact external skills. Get approval before installing, dispatching on new routes, or writing the new configuration and handoff.
+3. Keep the layer cap. Sector skills are lazy playbooks. The lead dispatches isolated builders directly. A scout may draft a worker brief or resolve a hard design question, then returns the result to the lead for dispatch. Keep the independent reviewer read-only and separate from the builder.
 
-## Lifecycle Phases
+## Drive work to completion (Phases 1–3)
 
-### Phase 0: Discovery, Quota Setup & Roster Approval Gate
-*(Run once on a new project, or when `.t3/ORCHESTRATOR_CONFIG.md` is missing)*
-1. **Recover State:** Check if `.t3/HANDOFF.md` and `.t3/ORCHESTRATOR_CONFIG.md` exist. If both exist, skip setup and resume from the current phase.
-2. **Detect Live Capabilities:** Inspect active accounts, models, and effort options (e.g., `orchestrator_capabilities` in T3 Code, or active CLI/harness config) and scan installed local/project skills.
-3. **Run Onboarding Q&A:** Ask the user concisely:
-   - **Account & Quota Priority:** Which accounts/providers are active, and which should carry heavy workloads vs. be conserved? (See [references/model-routing.md](./references/model-routing.md))
-   - **Scope & Extension Packs:** Which sectors beyond the 4 core ones (*Research*, *Design*, *Engineering*, *QA/Security*) are needed? (`3d-spatial`, `media-diagrams`, `appsec-re`)
-   - **Learner Mode:** Enable Socratic Learner Mode (explains architectural trade-offs + brief comprehension checkpoints) or pure Ship Mode? (See [references/learner-mode.md](./references/learner-mode.md))
-   - **Git & Version Safety:** Confirm Smart Risk-Based Gate (`feat/`/`v2/` branch + PR recommendations) vs. strict PR-always. (See [references/git-pr-safety.md](./references/git-pr-safety.md))
-4. **Mandatory Roster Approval Gate:** Present a compact **Proposed Agent & Model Roster** table mapping `T0`–`T3` tiers to concrete `providerInstanceId`, `model`, and `effort`, plus the exact external skills to install. **Wait for explicit user confirmation** (`"Is this roster okay?"`) before writing `.t3/ORCHESTRATOR_CONFIG.md` and `.t3/HANDOFF.md`.
+1. **Plan (Phase 1).** Define the deliverables, dependencies, and proof of completion. Resolve consequential uncertainties with the user and put durable decisions in the existing handoff or relevant research, design, and architecture specs. Use direct execution for small work. For delegated or multi-stage delivery, a new UI direction, or material review and release work, load the [delivery playbook](./references/delivery-playbook.md). Load only the guidance that resolves a concrete need. Use optional packs and Learner Mode as enabled.
+2. **Route and run (Phase 2).** Use the [approved roster and live capabilities](./references/model-routing.md) and the [risk-based Git policy](./references/git-pr-safety.md). Lock shared contracts before parallel lanes start. Give workers a verified base, exclusive file scope, concrete expected behavior, exact checks, and a stop condition.
+3. **Integrate and review (Phase 3).** Treat worker completion as input to the next decision. Inspect the diff and evidence, integrate verified work, rerun applicable checks on the integrated revision, and open each newly unblocked task from that verified base. Apply the review gate for the actual risk. Batch fixes and independently recheck material changes.
+4. **Continue.** Work on ready items while workers run. When only in-flight work remains, record the resume point and use the harness's completion or wait mechanism. If it resumes the lead on completion, yield to that event. If it cannot resume automatically, report what is pending and what will resume it. A plan, dispatch, worker result, or recoverable failure is an intermediate checkpoint.
+5. **Close.** Finish when the requested evidence is verified, the user asked for a checkpoint, or every remaining path needs a user decision, authorization, unavailable capability, or an external result. While one lane is blocked, continue authorized independent work. Record what passed, what remains, and the exact next action in the handoff. Keep the top-level handoff under 150 lines.
 
-### Phase 1: Research, Design & Architecture Lock
-1. Check `.t3/ORCHESTRATOR_CONFIG.md` for enabled sectors and model assignments.
-2. Dispatch **Research (`sector-research`)** and/or **Design (`sector-design`)** scouts as needed so specs are grounded in live docs, verified library versions, and non-generic UX:
-   - Output targets: `.t3/specs/RESEARCH_BRIEF.md`, `.t3/specs/DESIGN_SPEC.md`, `.t3/specs/ARCH_CONTRACTS.md`.
-3. **Clarification Gate:** Present the synthesized Research + Design brief and any high-impact product/stack/security questions to the user. Once answered, lock decisions in `.t3/HANDOFF.md`.
-4. *(Two-Stage Option)* If Phase 1 ran on a heavy architect model (e.g., `gemini-4-carbon`), prompt the user if they want to switch the root thread to a fast coordinator (e.g., `gemini-4-neon`) before Phase 2.
-5. *(Learner Mode Check)* If enabled, run a brief Socratic checkpoint explaining *why* the chosen stack and module boundaries were picked.
+## Verification floor
 
-### Phase 2: Execution Strategy & Subagent Routing
-Before spawning workers, check [references/git-pr-safety.md](./references/git-pr-safety.md): if starting a **v2 pivot, major refactor, or experiment on an existing codebase**, recommend creating a dedicated branch/worktree + Draft PR first.
-
-Choose the smallest execution mode that fits:
-- **Direct Execution (No Subagents):** Trivial single-file edits or quick diagnostics.
-- **Sequential Sub-Mission (1–2 Workers):** Dependent layers (e.g., schema/contracts -> backend API -> UI -> CI).
-- **Parallel Swarm (3+ Isolated Worktrees):** Independent modules with zero file overlap (`isolation: "worktree"` in T3 Code).
-
-**Publish Lean Routing Table First:**
-`[Task ID | Subtask | Worktree/Branch | Tier & Model | Effort | Role (Scout / Builder / Auditor)]`
-
-**Mandatory Worker Brief Rules:**
-Every subagent prompt MUST include:
-1. Instruction to read `.t3/HANDOFF.md` + only its relevant `.t3/specs/*.md` file(s).
-2. Exact target file paths, interface contracts, acceptance criteria, and verification commands.
-3. Requirement to write its structured report to `.t3/handoffs/T-XX.md` (`Status`, `Files Changed`, `Contracts Exposed`, `Verification Run`, `Known Edge Cases / Next Notes`) and return a concise `<15`-line summary.
-
-### Phase 3: Risk-Gated Verification, Audit Funnel & Merge
-Avoid wasting LLM tokens on mechanical checks or spawning heavy `T3` subagents for low-risk edits. Route every change through the **3-Level Audit Cost Funnel**:
-1. **Gate 0 — Deterministic Checks (`0` LLM tokens, Always):** Run tests, linters, type-checks, builds, and static validators (e.g., `scripts/validate-skills.ps1`) locally after the final edit. Never spend `T3` reasoning tokens checking syntax, formatting, or static secrets.
-2. **Gate 1 — Scoped Diff Check (Low-Cost):** For standard multi-file features *without* auth, DB migration, payment, concurrency, or public API risk, run a single concise `git diff` review against acceptance criteria (no full-repo reload, no stacked external audit skills).
-3. **Gate 2 — Independent `T3` Read-Only Subagent (`sector-qa-security`):** Reserve full `T3` subagent audits (e.g., `gpt-6.2-sol` @ `high`/`xhigh`) for high-risk surfaces: auth/permissions, DB migrations, secrets/crypto, concurrency/state machines, public API contracts, multi-worktree merges, or release PRs.
-   - **If `CHANGES_REQUESTED`:** Log findings in `.t3/handoffs/REVIEWS.md` and route targeted fixes back to a `T2` Engineering builder. Never let the reviewer rewrite code. Re-verify via Gate 0 after fixes.
-   - **If `APPROVE`:** Update `.t3/HANDOFF.md`, summarize PR status (or local branch merge readiness), and recommend merging via PR when ready.
+- **Gate 0:** Run applicable deterministic checks after the final edit.
+- **Gate 1:** Review ordinary changes against the brief and scoped diff.
+- **Gate 2:** Load `sector-qa-security` for material trust, money, migration, concurrency, or contract risks, multi-worktree merges, and release PRs. Require an independent read-only verdict. Material findings and missing required evidence block approval.

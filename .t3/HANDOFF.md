@@ -2,15 +2,16 @@
 
 ## 1. North Star Goal
 - **Objective:** Maintain and evolve **AI Orchestrator Master (`v1.1.0`)** at `https://github.com/Ryuki0x1/ai-orchestrator-master` — a lean, anti-bloat multi-sector AI Engineering Corporation skill pack, `.t3/` Project OS, curated `skills.sh` audit, adaptive studio branding, and one-shot GitHub bootstrapper.
-- **Current Phase:** `v1.1.0` Anti-Audit-Bloat & Cross-Harness Release
-- **Active Branch / PR:** `main` (`v1.1.0`)
-- **Next Unfinished Task:** v1.5 Extension Pack deep workflows (Sculta/Blender recipes & automated multi-harness sync).
+- **Current Phase:** Portable lead-agent workflow update
+- **Active Branch / PR:** `feat/portable-orchestrator`, based on `v1.1.0` (`2c14271`), local candidate
+- **Next Unfinished Task:** Review the local candidate before release.
 
 ## 2. Spec & Artifact Index
 - **Agent Governance:** `AGENTS.md`
 - **Orchestrator Config:** `.t3/ORCHESTRATOR_CONFIG.md`
 - **Canonical & Workspace Skills:** `skills/` & `.agents/skills/` (5 core skills, `~203` L1 tokens, byte-for-byte parity)
 - **On-Demand Skill Auditor:** `skills/sector-research/references/skill-auditor.md` (`0` L1 tokens)
+- **On-Demand Delivery Playbook:** `skills/orchestrator-master/references/delivery-playbook.md`
 - **Studio Assets:** `assets/banner-dark.svg`, `assets/banner-light.svg`, `assets/footer-dark.svg`, `assets/footer-light.svg`
 - **Curated Skill Registry:** `registry/skills.manifest.json` (`v1.1.0`: 5 core / 4 recommended)
 - **Public Skills Audit:** `docs/SKILLS_AUDIT.md` (23 evaluated skills including `NVIDIA/SkillEvaluator`)
@@ -31,3 +32,4 @@
 | `T-08` | Slim `core_recommended` (10 -> 4) + `NVIDIA/SkillEvaluator` Audit | `DONE` | Updated `skills.manifest.json` & `docs/SKILLS_AUDIT.md` |
 | `T-09` | Zero-Token Cross-Harness Checks & Claude `.claude/skills` Support | `DONE` | Upgraded `validate-skills.ps1`, `install.ps1`, `install.sh` |
 | `T-10` | Full Validation, Commit, Tag & GitHub Release `v1.1.0` | `DONE` | Published to `Ryuki0x1/ai-orchestrator-master` |
+| `T-11` | Portable lead-agent workflow, worker briefs, and delivery evidence | `LOCAL` | Five core skills and existing configuration and handoff formats |

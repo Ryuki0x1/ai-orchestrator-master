@@ -131,6 +131,7 @@ $requiredPaths = @(
     'README.md',
     'prompts/BOOTSTRAP_PROMPT.md',
     'docs/SKILLS_AUDIT.md',
+    'skills/orchestrator-master/references/delivery-playbook.md',
     'skills/sector-research/references/skill-auditor.md',
     'packs/3d-spatial/PACK.md',
     'packs/media-diagrams/PACK.md',

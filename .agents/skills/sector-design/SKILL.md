@@ -21,7 +21,8 @@ Use the **Lean High-Signal Design Trio**—**never** stack conflicting anti-slop
 3. **Design Complete States:** Specify not just the happy path, but **loading**, **empty**, **error**, **hover/focus**, **dark/light** (if applicable), and **mobile/tablet/desktop** breakpoints.
 4. **Accessibility & Performance Floor:** WCAG AA contrast, keyboard navigation, semantic landmarks, reduced-motion support, zero layout-shift images.
 5. **Write `.t3/specs/DESIGN_SPEC.md`:** Document components, layout grid, tokens (or link `DESIGN.md`), interactive states, and acceptance checklist before Frontend builders start.
+6. **Confirm a rendered slice:** For new UI direction, show one interaction at the target viewport and confirm the reference and requested components before expanding. Verify adopted component terms and any required notices in the shipped artifact. See the orchestrator delivery playbook.
 
 ## Model Routing & Visual QA
-- **Token/Spec Drafting & CSS/Component Polish:** `T1` (`gpt-6.1-sol` / `gemini-4-hydrogen` / `gpt-6-luna`) for isolated components, or `T2` (`gpt-6.1-terra` / `claude-sonnet-5-5`) for complex interactive state machines and multi-route UI.
+- **Token/Spec Drafting & CSS/Component Polish:** Use the approved `T1` route for isolated components and `T2` for complex interactive state machines and multi-route UI.
 - **Visual Verification:** Verify rendered UI in a real browser/device screenshot (`preview_*`, `device_*`, or Playwright) before marking UI work complete.

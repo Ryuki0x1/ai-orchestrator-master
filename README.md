@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="https://github.com/Ryuki0x1/ai-orchestrator-master/actions/workflows/validate.yml"><img src="https://github.com/Ryuki0x1/ai-orchestrator-master/actions/workflows/validate.yml/badge.svg" alt="Validate CI" /></a>
-  <a href="https://github.com/Ryuki0x1/ai-orchestrator-master/releases/tag/v1.1.0"><img src="https://img.shields.io/github/v/release/Ryuki0x1/ai-orchestrator-master?style=flat-square&amp;label=Release&amp;color=0EA5E9&amp;labelColor=0D1117" alt="Release" /></a>
+  <a href="https://github.com/Ryuki0x1/ai-orchestrator-master/releases/tag/v1.2.0"><img src="https://img.shields.io/github/v/release/Ryuki0x1/ai-orchestrator-master?style=flat-square&amp;label=Release&amp;color=0EA5E9&amp;labelColor=0D1117" alt="Release" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-10B981?style=flat-square&amp;labelColor=0D1117" alt="License: MIT" /></a>
   <a href="./skills/orchestrator-master/SKILL.md"><img src="https://img.shields.io/badge/Format-Agent_Skills-38BDF8?style=flat-square&amp;labelColor=0D1117" alt="Format: Agent Skills" /></a>
   <a href="./docs/SKILLS_AUDIT.md"><img src="https://img.shields.io/badge/L1_Overhead-~203_tokens-6366F1?style=flat-square&amp;labelColor=0D1117" alt="L1 Overhead ~203 tokens" /></a>
@@ -109,7 +109,7 @@ flowchart LR
 
 | Skill | Layer / Role | What It Owns |
 | :--- | :--- | :--- |
-| **[`orchestrator-master`](./skills/orchestrator-master/SKILL.md)** | Layer 0 CEO | Phase 0 onboarding, quota tier routing (`T0&#8211;T3`), Learner Mode toggle, Smart PR Gate |
+| **[`orchestrator-master`](./skills/orchestrator-master/SKILL.md)** | Lead agent | Persistent lead role across model switches, approved routing (`T0&#8211;T3`), and an on-demand [delivery playbook](./skills/orchestrator-master/references/delivery-playbook.md) |
 | **[`sector-research`](./skills/sector-research/SKILL.md)** | Intelligence | Live doc/SDK verification, UI kit scouting, `.t3/specs/RESEARCH_BRIEF.md`, on-demand [`skill-auditor`](./skills/sector-research/references/skill-auditor.md) |
 | **[`sector-design`](./skills/sector-design/SKILL.md)** | Design &amp; UX | Anti-slop trio (`impeccable` + `DESIGN.md` + `web-design-guidelines`), visual QA |
 | **[`sector-engineering`](./skills/sector-engineering/SKILL.md)** | Systems &amp; Code | Web, iOS/Android, Desktop/Linux, APIs, DBs, CI/CD (`ponytail` YAGNI + `tdd`) |
@@ -132,6 +132,10 @@ Instead of bundling 300+ redundant skills and burning thousands of context token
 ---
 
 <h2 id="install--verification">Install &amp; Verification</h2>
+
+To resume an existing project, tell the active model to run as the lead using `orchestrator-master`, read the project handoff and approved roster, and continue to verified completion or a concrete blocker.
+
+For an existing install, update the published skill folders in their current discovery paths, including the orchestrator's `references/` directory. Keep the project's own `.t3/` and `AGENTS.md`; the installer force option can replace customized governance, specs, or review templates. The richer task handoff fields are optional for existing projects.
 
 <details>
 <summary><strong>Manual Install Scripts &amp; Supported Harnesses (Windows PowerShell &amp; macOS/Linux)</strong></summary>
