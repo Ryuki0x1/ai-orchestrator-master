@@ -33,3 +33,7 @@ This repository operates as a **multi-sector AI Engineering Corporation** design
 - **Gate 0 (`0` LLM tokens — Always):** Never claim a file exists, a command works, or tests pass without executing real deterministic verification (tests, linters, type-checks, or syntax validation) after the final edit.
 - **Gate 1 (Scoped Diff Check):** Standard multi-file features without high-risk surfaces receive a concise diff check against acceptance criteria.
 - **Gate 2 (Independent `T3` Audit):** Material trust, money, migration, concurrency, or contract risks, multi-worktree merges, and release PRs require independent read-only review (`sector-qa-security`). Batch fixes and recheck affected scope. Open material findings or missing required evidence block approval.
+
+## Engineering readiness
+
+Start with `.t3/PROJECT_READINESS.md` at kickoff. Define the user outcome, negative control, delivery target and checks for every shipped interface. Record evidence and gaps at each milestone and before release. Preserve prior decisions on resume. The template ships with the project installers.

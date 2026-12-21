@@ -26,3 +26,7 @@ The active lead session owns planning, delegation, integration, verification, an
 - **Gate 0:** Run applicable deterministic checks after the final edit.
 - **Gate 1:** Review ordinary changes against the brief and scoped diff.
 - **Gate 2:** Load `sector-qa-security` for material trust, money, migration, concurrency, or contract risks, multi-worktree merges, and release PRs. Require an independent read-only verdict. Material findings and missing required evidence block approval.
+
+## Project readiness
+
+At setup or first adoption, open [the readiness checklist](./references/project-readiness.md) and initialize missing `.t3/PROJECT_READINESS.md` from it. Preserve existing evidence. Before building, define delivery scope, risks, required checks per interface and a reproducible failure case. At Gate 0 and before release, update the record against the actual revision. Link it from the handoff. Separate local results from hosted checks. Unknown or failed required checks prevent declaring readiness. Do not add irrelevant infrastructure or grant publication authority through this process.

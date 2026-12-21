@@ -41,3 +41,7 @@ Follow this exact onboarding and optimization sequence BEFORE writing project co
    - Write our locked decisions into `.t3/ORCHESTRATOR_CONFIG.md` and initialize `.t3/HANDOFF.md`.
    - Activate `.agents/skills/orchestrator-master/SKILL.md` and start **Phase 1 (Research & Architecture Spec)** for my project goal.
 ```
+
+## Engineering readiness
+
+Start with `.t3/PROJECT_READINESS.md` at kickoff. Define the user outcome, negative control, delivery target and checks for every shipped interface. Record evidence and gaps at each milestone and before release. Preserve prior decisions on resume. The template ships with the project installers.

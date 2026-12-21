@@ -209,3 +209,7 @@ Automated validation runs on every push and pull request via [`.github/workflows
 </p>
 
 <p align="center"><a href="#top">Back to top &#8593;</a></p>
+
+## Engineering readiness
+
+Start with `.t3/PROJECT_READINESS.md` at kickoff. Define the user outcome, negative control, delivery target and checks for every shipped interface. Record evidence and gaps at each milestone and before release. Preserve prior decisions on resume. The template ships with the project installers.

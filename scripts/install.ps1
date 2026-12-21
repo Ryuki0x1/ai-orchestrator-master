@@ -113,7 +113,7 @@ if ($LinkClaude) {
 
 if (Test-Path -LiteralPath $SourceTemplates) {
     $destT3 = Join-Path $ResolvedTarget '.t3'
-    Copy-TreeSafe -FromRoot $SourceTemplates -ToRoot $destT3 -PreserveIfExists @('HANDOFF.md', 'ORCHESTRATOR_CONFIG.md') -OverwriteExisting:$Force
+    Copy-TreeSafe -FromRoot $SourceTemplates -ToRoot $destT3 -PreserveIfExists @('HANDOFF.md', 'ORCHESTRATOR_CONFIG.md', 'PROJECT_READINESS.md') -OverwriteExisting:$Force
 }
 
 if (Test-Path -LiteralPath $SourceAgentsMd) {
