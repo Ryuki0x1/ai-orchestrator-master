@@ -33,3 +33,4 @@
 | `T-09` | Zero-Token Cross-Harness Checks & Claude `.claude/skills` Support | `DONE` | Upgraded `validate-skills.ps1`, `install.ps1`, `install.sh` |
 | `T-10` | Full Validation, Commit, Tag & GitHub Release `v1.1.0` | `DONE` | Published to `Ryuki0x1/ai-orchestrator-master` |
 | `T-11` | Portable lead-agent workflow, worker briefs, and delivery evidence | `LOCAL` | Five core skills and existing configuration and handoff formats |
+- Shared engineering readiness template and skill reference integrated. Both installers preserve the project record under force. Fresh and forced tests passed with PowerShell and Git Bash. Global skills installed locally without overwrite. Local changes only.
