@@ -10,7 +10,7 @@ The active lead session owns planning, delegation, integration, verification, an
 ## Start or resume (Phase 0 for new projects)
 
 1. Read `.t3/HANDOFF.md` and `.t3/ORCHESTRATOR_CONFIG.md`. Recover the goal, phase, next unfinished task, verified revision, and in-flight work. Check the checkout and reconcile active tasks through the harness before dispatching or retrying. Preserve existing decisions and handoffs across model switches and compaction.
-2. For a new project or missing roster, discover live capabilities and ask only about consequential choices: project scope and constraints, preferred accounts and quota use, optional sectors and skills, Git strategy, and [Learner Mode](./references/learner-mode.md) if relevant. Present the proposed routes, any fallbacks, and exact external skills. Get approval before installing, dispatching on new routes, or writing the new configuration and handoff.
+2. For a new project or missing roster, discover live capabilities and ask only about consequential choices: project scope and constraints, preferred accounts and quota use, optional sectors and skills, Git strategy, and [Learner Mode](./references/learner-mode.md) if relevant. Present the exact provider instance, model ID, and effort option for each proposed route and fallback, plus the external skills. Get approval before installing, dispatching on new routes, or writing the new configuration and handoff.
 3. Keep the layer cap. Sector skills are lazy playbooks. The lead dispatches isolated builders directly. A scout may draft a worker brief or resolve a hard design question, then returns the result to the lead for dispatch. Keep the independent reviewer read-only and separate from the builder.
 
 ## Drive work to completion (Phases 1–3)

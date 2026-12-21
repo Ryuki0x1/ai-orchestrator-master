@@ -4,7 +4,7 @@ Use for delegated work, multi-stage delivery, a new UI direction, or material re
 
 ## Turn a plan into runnable work
 
-Keep ready, active, blocked, and verified tasks in the existing handoff or linked specs. Record dependencies, active task handles, and the next actionable step. On resume, compare the actual branch, base/head, diff, and live task state with the handoff. Reuse verified decisions and completed work. If a result arrives twice, reconcile it by task and revision before acting.
+Keep ready, active, blocked, and verified tasks in the existing handoff or linked specs. Record dependencies, sanitized task IDs, and the next actionable step. Keep raw task handles and account mappings in ignored project-local state and verify that Git excludes it. On resume, compare the actual branch, base/head, diff, and live task state with the handoff. Reuse verified decisions and completed work. If a result arrives twice, reconcile it by task and revision before acting.
 
 Use this brief when dispatching:
 

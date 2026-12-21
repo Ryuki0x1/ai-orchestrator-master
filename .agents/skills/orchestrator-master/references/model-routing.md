@@ -11,7 +11,7 @@ Tiers describe assignments. Bind them to the project's approved provider, model,
 
 ## Dispatch and recovery
 
-1. Confirm the approved provider instance, live model ID, exact effort option, and required isolation or permissions in the harness that will run the task. A cached label or similar model name is insufficient when routes differ. In T3 Code, call `orchestrator_capabilities` once before the first `delegate_task`, and recheck after an error or a user-requested provider change. Use the actual option keys and values from that catalog.
+1. Confirm the approved provider instance, live model ID, exact effort option, and required isolation or permissions in the harness that will run the task. If a legacy roster entry can match multiple live routes or effort values, ask the user to approve the exact choice before dispatch. A cached label or similar model name is insufficient when routes differ. In T3 Code, call `orchestrator_capabilities` once before the first `delegate_task`, and recheck after an error or a user-requested provider change. Use the actual option keys and values from that catalog.
 2. Dispatch only through an approved route, including the requested effort. Check the returned dispatch metadata when available. If it differs materially, stop that attempt, preserve any partial work, and resolve the mismatch before retrying. Avoid duplicate active attempts.
 3. Classify failures using observed evidence:
    - **Quota:** Record the limit or reset information if available. Wait for the confirmed route to recover or use an already approved fallback for the same tier.
