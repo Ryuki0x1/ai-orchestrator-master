@@ -20,9 +20,19 @@ Before spending LLM tokens reading a skill's prose, run automated static checks:
    - Compare against already-installed skills (especially in Design, Workflow/Planning, and Code Review/Audit).
    - Never install two opinionated workflow orchestrators (e.g., `superpowers` + `orchestrator-master`), multiple competing UI taste packs, or overlapping audit skills at once.
 4. **Real-World Proof & Maintenance:**
-   - Check `skills.sh` adoption, GitHub stars/issues, recent maintenance, and whether third-party blind reviews verify measurable gains.
+   - Check maintenance and evidence of task-level improvement. Use adoption and issue activity as context.
 5. **Security & Supply-Chain Sanity:**
    - Inspect `scripts/*` and shell instructions before running anything. Flag unpinned `curl | sh`, opaque binaries, hidden Unicode/bidi characters, or prompt-injection risks in untrusted skills.
+
+## Behavior and activation checks
+
+For a material workflow change, a description change, or promotion to core, choose a few realistic prompts and write observable acceptance checks before running them. Compare the published and candidate versions using the same base, model, effort, tool access and harness in fresh sessions. For a new skill, use the same setup without it as the baseline.
+
+- **Activation:** Include intended tasks and near misses. Use normal discovery without naming or preloading the tested skill. Record the observed load or mark activation unknown if the harness exposes no trace.
+- **Behavior:** Load each version explicitly to isolate the workflow. Check scope, approved routing, command results, handoff continuity and the evidence required for the verdict. Record actual tool actions and artifacts separately from plans or self-reports.
+- Repeat cases before drawing reliability conclusions. Record configuration, per-run outcomes and regressions. Keep costs and timing as observations when available. Treat simulations as instruction checks and label any missing live evidence. Reject newly introduced failures of required invariants.
+
+Start with a tiny direct edit, a resumed task with a quota-blocked route, and a synthetic permission review. Add cases for failures observed in real work. Run static validation separately.
 
 ## Verdict Categories
 Assign every audited skill **one** clear verdict:
