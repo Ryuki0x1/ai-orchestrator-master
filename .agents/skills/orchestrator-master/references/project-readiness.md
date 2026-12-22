@@ -1,6 +1,6 @@
 # Portfolio project readiness review
 
-Copy this into the private planning workspace at project kickoff. In a public Git checkout, add /.t3/PROJECT_READINESS.md to .git/info/exclude before filling an untracked record and confirm Git ignores it. If the record is already tracked, keep private evidence in a separate ignored file and publish only a sanitized summary. For every check record Pass, Fail, Unknown or Not applicable, the reason, owner and a reproducible command or evidence link. Record the tested commit and platform. Keep critical failures visible even when other checks pass.
+Copy this into the private planning workspace at project kickoff. In a public Git checkout, resolve the local exclude file with `git rev-parse --git-path info/exclude`, add `/.t3/PROJECT_READINESS.md` to that file for an untracked record, and confirm `git check-ignore -- .t3/PROJECT_READINESS.md` succeeds before filling it. If the record is already tracked, keep private evidence in a separate ignored file and publish only a sanitized summary. For every check record Pass, Fail, Unknown or Not applicable, the reason, owner and a reproducible command or evidence link. Record the tested commit and platform. Keep critical failures visible even when other checks pass.
 
 ## Before implementation
 
