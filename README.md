@@ -76,7 +76,7 @@ npx skills add Ryuki0x1/ai-orchestrator-master
 
 <h2 id="architecture">Architecture: Enterprise Org Without Context Rot</h2>
 
-Deep 3&#8211;4 layer live agent hierarchies degrade via telephone-game compression and ~15x token burn. **AI Orchestrator Master** keeps the full division structure as **lazy-loaded sector playbooks** and caps live agent nesting at **2 layers**:
+One lead session owns planning, dispatch, integration, and verification across model switches. Sector guidance loads on demand, and live delegation stays within two layers.
 
 ```mermaid
 flowchart LR
@@ -100,6 +100,14 @@ flowchart LR
     end
     Onboard --> State --> Build --> Gate
 ```
+
+### Worker briefs and review
+
+- **Start from the approved roster.** Confirm the provider, model, and effort before dispatch. Give each worker the pinned base, owned files, acceptance examples, and exact checks.
+- **Give workers the procedure they can use.** Point to the relevant skill section when it is readable from the worker’s checkout. Include the steps and guardrails in the brief when it is unavailable.
+- **Carry the same criteria into review.** Send the pinned diff, changed files, check results, skips, and open risks. Identify which results came from the builder and which were independently verified. Material risks require a read-only independent verdict.
+
+See the [delivery playbook](./skills/orchestrator-master/references/delivery-playbook.md) for the brief and reviewer evidence.
 
 ---
 
@@ -195,7 +203,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\validate-skills.ps
 
 Automated validation runs on every push and pull request via [`.github/workflows/validate.yml`](./.github/workflows/validate.yml).
 
+Use the [orchestration smoke cases](./evals/orchestration-smoke.md) to compare behavior on a direct edit, quota recovery, and a tenant-permissions review. The initial v1.4.0 comparison used read-only simulations. Live skill activation is a separate check.
+
 </details>
+
+### Engineering readiness
+
+Start with `.t3/PROJECT_READINESS.md` at kickoff. Define the user outcome, negative control, delivery target, and checks for every shipped interface. Record evidence and gaps at each milestone and before release. Both project installers ship the template and preserve existing readiness and review records during upgrades.
 
 ---
 
@@ -209,7 +223,3 @@ Automated validation runs on every push and pull request via [`.github/workflows
 </p>
 
 <p align="center"><a href="#top">Back to top &#8593;</a></p>
-
-## Engineering readiness
-
-Start with `.t3/PROJECT_READINESS.md` at kickoff. Define the user outcome, negative control, delivery target and checks for every shipped interface. Record evidence and gaps at each milestone and before release. Preserve prior decisions on resume. The template ships with the project installers.
