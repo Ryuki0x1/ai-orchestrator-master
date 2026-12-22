@@ -112,7 +112,7 @@ if [[ -d "$SOURCE_TEMPLATES" ]]; then
     rel="${file#"$SOURCE_TEMPLATES"/}"
     dest="$TARGET_DIR/.t3/$rel"
     mkdir -p "$(dirname "$dest")"
-    if [[ -f "$dest" && ( "$FORCE_MODE" -eq 0 || "$rel" == "PROJECT_READINESS.md" || "$rel" == "HANDOFF.md" || "$rel" == "ORCHESTRATOR_CONFIG.md" ) ]]; then
+    if [[ -f "$dest" && ( "$FORCE_MODE" -eq 0 || "$rel" == "PROJECT_READINESS.md" || "$rel" == "handoffs/REVIEWS.md" || "$rel" == "HANDOFF.md" || "$rel" == "ORCHESTRATOR_CONFIG.md" ) ]]; then
       echo "KEEP existing file: $dest"
     else
       cp "$file" "$dest"

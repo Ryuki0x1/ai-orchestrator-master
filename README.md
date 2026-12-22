@@ -135,7 +135,7 @@ Instead of bundling 300+ redundant skills and burning thousands of context token
 
 To resume an existing project, tell the active model to run as the lead using `orchestrator-master`, read the project handoff and approved roster, and continue to verified completion or a concrete blocker.
 
-For an existing install, update the published skill folders in their current discovery paths, including the orchestrator's `references/` directory. Keep the project's own `.t3/` and `AGENTS.md`; the installer force option can replace customized governance, specs, or review templates. The richer task handoff fields are optional for existing projects.
+For an existing install, update the published skill folders in their current discovery paths, including the orchestrator's `references/` directory. Keep the project's own `.t3/` and `AGENTS.md`; the installer force option can replace customized governance, or spec templates. The richer task handoff fields are optional for existing projects.
 
 <details>
 <summary><strong>Manual Install Scripts &amp; Supported Harnesses (Windows PowerShell &amp; macOS/Linux)</strong></summary>
