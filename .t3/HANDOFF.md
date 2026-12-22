@@ -1,10 +1,10 @@
 # Project Handoff & Executive State Ledger (`.t3/HANDOFF.md`)
 
 ## 1. North Star Goal
-- **Objective:** Maintain and evolve **AI Orchestrator Master (`v1.1.0`)** at `https://github.com/Ryuki0x1/ai-orchestrator-master` — a lean, anti-bloat multi-sector AI Engineering Corporation skill pack, `.t3/` Project OS, curated `skills.sh` audit, adaptive studio branding, and one-shot GitHub bootstrapper.
-- **Current Phase:** Portable lead-agent workflow update
-- **Active Branch / PR:** `feat/portable-orchestrator`, based on `v1.1.0` (`2c14271`), local candidate
-- **Next Unfinished Task:** Review the local candidate before release.
+- **Objective:** Maintain and evolve **AI Orchestrator Master (`v1.3.0`)** at `https://github.com/Ryuki0x1/ai-orchestrator-master` — a lean, anti-bloat multi-sector AI Engineering Corporation skill pack, `.t3/` Project OS, curated `skills.sh` audit, adaptive studio branding, and one-shot GitHub bootstrapper.
+- **Current Phase:** Engineering readiness release
+- **Active Branch / PR:** `feat/portable-orchestrator`, based on `v1.2.0` (`9e3218f`)
+- **Next Unfinished Task:** Verify the readiness candidate and hosted checks before publication.
 
 ## 2. Spec & Artifact Index
 - **Agent Governance:** `AGENTS.md`
@@ -13,7 +13,7 @@
 - **On-Demand Skill Auditor:** `skills/sector-research/references/skill-auditor.md` (`0` L1 tokens)
 - **On-Demand Delivery Playbook:** `skills/orchestrator-master/references/delivery-playbook.md`
 - **Studio Assets:** `assets/banner-dark.svg`, `assets/banner-light.svg`, `assets/footer-dark.svg`, `assets/footer-light.svg`
-- **Curated Skill Registry:** `registry/skills.manifest.json` (`v1.2.0`: 5 core / 4 recommended)
+- **Curated Skill Registry:** `registry/skills.manifest.json` (`v1.3.0`: 5 core / 4 recommended)
 - **Public Skills Audit:** `docs/SKILLS_AUDIT.md` (23 evaluated skills including `NVIDIA/SkillEvaluator`)
 - **One-Shot Bootstrap Prompt:** `prompts/BOOTSTRAP_PROMPT.md`
 - **Extension Packs:** `packs/3d-spatial/PACK.md`, `packs/media-diagrams/PACK.md`, `packs/appsec-re/PACK.md`
@@ -32,5 +32,5 @@
 | `T-08` | Slim `core_recommended` (10 -> 4) + `NVIDIA/SkillEvaluator` Audit | `DONE` | Updated `skills.manifest.json` & `docs/SKILLS_AUDIT.md` |
 | `T-09` | Zero-Token Cross-Harness Checks & Claude `.claude/skills` Support | `DONE` | Upgraded `validate-skills.ps1`, `install.ps1`, `install.sh` |
 | `T-10` | Full Validation, Commit, Tag & GitHub Release `v1.1.0` | `DONE` | Published to `Ryuki0x1/ai-orchestrator-master` |
-| `T-11` | Portable lead-agent workflow, worker briefs, and delivery evidence | `LOCAL` | Five core skills and existing configuration and handoff formats |
-- Shared engineering readiness template and skill reference integrated. Both installers preserve the project record under force. Fresh and forced tests passed with PowerShell and Git Bash. Global skills installed locally without overwrite. Local changes only.
+| `T-11` | Portable lead-agent workflow, worker briefs, and delivery evidence | `DONE` | Published in v1.2.0. Five core skills and existing configuration and handoff formats |
+- Shared engineering readiness template and skill reference integrated. Both installers preserve the project record under force. Fresh and forced tests passed with PowerShell and Git Bash.
