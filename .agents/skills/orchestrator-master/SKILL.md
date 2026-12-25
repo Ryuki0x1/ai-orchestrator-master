@@ -30,3 +30,5 @@ The active lead session owns planning, delegation, integration, verification, an
 ## Project readiness
 
 At setup or first adoption, open [the readiness checklist](./references/project-readiness.md) and initialize missing `.t3/PROJECT_READINESS.md` from it. Preserve existing evidence. Before building, define delivery scope, risks, required checks per interface and a reproducible failure case. At Gate 0 and before release, update the record against the actual revision. Link it from the handoff. Separate local results from hosted checks. Unknown or failed required checks prevent declaring readiness. Do not add irrelevant infrastructure or grant publication authority through this process.
+
+At project kickoff, screen the [optimization checklist](./references/project-optimization.md) in the PRD or readiness record. Record applicability, compare viable options for material choices, and carry selected criteria into implementation and review. Revisit affected decisions when the system changes. Adoption depends on the project's needs and evidence.

@@ -8,6 +8,15 @@ Copy this into the private planning workspace at project kickoff. In a public Gi
 - Choose the delivery target (library, local tool, shared service). Record the trust boundary, data lifetime, secrets, cost cap and recovery plan. Explain why optional infrastructure is included or deferred.
 - Write one successful example, one negative control and one missing-evidence case. Define the independent source of truth. For AI tasks separate deterministic fixtures from real model trials, with model, prompt, budget and repeated-run plan.
 - List every shipped interface and its automated check. Plan a clean install and first-use command before coding.
+- Screen the orchestrator skill's `references/project-optimization.md` catalog for applicable improvements. Record decisions here or link the PRD section that owns them. Revisit affected decisions when scope or risk changes, at the first working slice, and before release.
+
+## Optimization decisions
+
+Record only material choices individually; group exclusions by section with a reason. For each candidate, record the baseline and target, feasible alternatives, decision and rationale, cost and operational tradeoffs, and evidence or verification plan. Keep evidence tied to the revision and environment. For a deferral, record its owner and revisit trigger. Link the review for material risks.
+
+| Area or candidate | Decision and reason | Baseline, target, and alternatives | Verification status and evidence | Owner and next action |
+| --- | --- | --- | --- | --- |
+| | | | | |
 
 ## First working slice and every pull request
 

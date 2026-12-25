@@ -37,3 +37,5 @@ This repository operates as a **multi-sector AI Engineering Corporation** design
 ## Engineering readiness
 
 Start with `.t3/PROJECT_READINESS.md` at kickoff. Define the user outcome, negative control, delivery target and checks for every shipped interface. Record evidence and gaps at each milestone and before release. Preserve prior decisions on resume. The template ships with the project installers.
+
+Screen the orchestrator's project optimization checklist in the PRD or readiness record. Select options according to the system's needs, compare material tradeoffs and record verification evidence. Revisit the affected decisions as the system changes.

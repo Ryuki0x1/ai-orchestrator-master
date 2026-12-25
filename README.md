@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="https://github.com/Ryuki0x1/ai-orchestrator-master/actions/workflows/validate.yml"><img src="https://github.com/Ryuki0x1/ai-orchestrator-master/actions/workflows/validate.yml/badge.svg" alt="Validate CI" /></a>
-  <a href="https://github.com/Ryuki0x1/ai-orchestrator-master/releases/tag/v1.4.0"><img src="https://img.shields.io/github/v/release/Ryuki0x1/ai-orchestrator-master?style=flat-square&amp;label=Release&amp;color=0EA5E9&amp;labelColor=0D1117" alt="Release" /></a>
+  <a href="https://github.com/Ryuki0x1/ai-orchestrator-master/releases/tag/v1.5.0"><img src="https://img.shields.io/github/v/release/Ryuki0x1/ai-orchestrator-master?style=flat-square&amp;label=Release&amp;color=0EA5E9&amp;labelColor=0D1117" alt="Release" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-10B981?style=flat-square&amp;labelColor=0D1117" alt="License: MIT" /></a>
   <a href="./skills/orchestrator-master/SKILL.md"><img src="https://img.shields.io/badge/Format-Agent_Skills-38BDF8?style=flat-square&amp;labelColor=0D1117" alt="Format: Agent Skills" /></a>
   <a href="./docs/SKILLS_AUDIT.md"><img src="https://img.shields.io/badge/L1_Overhead-~203_tokens-6366F1?style=flat-square&amp;labelColor=0D1117" alt="L1 Overhead ~203 tokens" /></a>
@@ -61,7 +61,7 @@ Follow this sequence BEFORE writing project code:
    - Learner Mode (Socratic architecture checkpoints) vs. Ship Mode.
    - Git/PR safety: confirm Smart Risk-Based branch/worktree + Draft PR recommendations for v2 pivots and major changes.
 3. Present a Proposed Agent & Model Roster table (`T0` Architect/Coordinator, `T1` Fast Scout/Light UI, `T2` Primary Engineering Workhorse, `T3` Read-Only Senior Reviewer) plus exact skills to install, and pause to ask: "Is this roster okay with you?"
-4. Once I confirm, install for the approved scope, write `.t3/ORCHESTRATOR_CONFIG.md` and `.t3/HANDOFF.md`, load `orchestrator-master`, and start Phase 1.
+4. Once I confirm, install for the approved scope, write `.t3/ORCHESTRATOR_CONFIG.md` and `.t3/HANDOFF.md`, and load `orchestrator-master`. At kickoff, screen `references/project-optimization.md` from the orchestrator skill in the PRD or `.t3/PROJECT_READINESS.md`.
 ```
 
 *(Standalone prompt template: [`prompts/BOOTSTRAP_PROMPT.md`](./prompts/BOOTSTRAP_PROMPT.md).)*
@@ -210,6 +210,8 @@ Use the [orchestration smoke cases](./evals/orchestration-smoke.md) to compare b
 ### Engineering readiness
 
 Start with `.t3/PROJECT_READINESS.md` at kickoff. Define the user outcome, negative control, delivery target, and checks for every shipped interface. Record evidence and gaps at each milestone and before release. Both project installers ship the template and preserve existing readiness and review records during upgrades.
+
+Screen the [project optimization checklist](./skills/orchestrator-master/references/project-optimization.md) in your PRD or readiness record. It covers performance, UX, security, scaling, reliability, and AI features. Compare material choices with the current or simplest viable option, record the selected checks and evidence, and revisit them as the system changes.
 
 ---
 

@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Curated, anti-bloat skill manifest for AI Orchestrator Master. External skills are installed selectively per project rather than vendored.",
   "core_orchestrator_skills": [
     {
@@ -10,7 +10,8 @@
       "always_install": true,
       "on_demand_references": [
         "skills/orchestrator-master/references/delivery-playbook.md",
-        "skills/orchestrator-master/references/project-readiness.md"
+        "skills/orchestrator-master/references/project-readiness.md",
+        "skills/orchestrator-master/references/project-optimization.md"
       ]
     },
     {

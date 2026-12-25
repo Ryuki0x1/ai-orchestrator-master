@@ -40,5 +40,6 @@ Follow this exact onboarding and optimization sequence BEFORE writing project co
    - Run the installer (`scripts/install.ps1` on Windows or `scripts/install.sh` on macOS/Linux) for the approved scope, plus only the approved project-relevant external skills.
    - Write our locked decisions into `.t3/ORCHESTRATOR_CONFIG.md` and initialize `.t3/HANDOFF.md`.
    - Initialize or resume `.t3/PROJECT_READINESS.md` with the delivery target, user outcome, negative control and required checks. Preserve existing decisions.
+   - Screen the orchestrator skill's `references/project-optimization.md` catalog in the PRD or readiness record. Select relevant checks, compare material options with a baseline, and record how the chosen system will be verified.
    - Activate `.agents/skills/orchestrator-master/SKILL.md` and start **Phase 1 (Research & Architecture Spec)** for my project goal.
 ```

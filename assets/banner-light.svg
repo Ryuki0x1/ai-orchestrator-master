@@ -80,7 +80,7 @@
 
     <!-- Primary Typography -->
     <text x="116" y="62" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="600" letter-spacing="-0.4">
-      AI Orchestrator Master<tspan fill="#0284c7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" dx="12">v1.4.0</tspan>
+      AI Orchestrator Master<tspan fill="#0284c7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" dx="12">v1.5.0</tspan>
     </text>
     <text x="116" y="88" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400">
       Multi-sector AI Engineering Corporation &#183; Quota-aware T0&#8211;T3 routing &amp; zero-amnesia .t3 OS

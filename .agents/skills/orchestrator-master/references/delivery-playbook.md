@@ -18,6 +18,7 @@ Owned files and explicit exclusions:
 Required skill or inline procedure (steps, guardrails, and required evidence):
 Dependencies and relevant contract (types, invariants, or source symbols):
 Acceptance examples (input/action -> expected result; include boundary/failure):
+Applicable optimization decisions (record link, chosen option, target, failure behavior):
 Exact verification commands and what each proves:
 Stop condition (missing contract, scope conflict, unavailable prerequisite):
 Return (base/head, changed paths, checks/results/skips, remaining risk):
@@ -42,6 +43,8 @@ Before copying or adopting a component, verify its upstream source and revision,
 Run deterministic checks first. Use a lightweight diff check for ordinary changes. For Gate 2, send the independent reviewer the immutable base/head or complete scoped patch, brief, check results, and open risks. Findings should include severity, location, user impact, and the smallest correction. The lead sends one batch of related fixes to the builder and reruns the affected checks. Recheck the changed scope, prior objections, and invariants the fixes could affect. Carry forward settled evidence when its inputs and relevant code still match. A budget limit can pause or narrow delivery. It cannot clear a material finding.
 
 Give the reviewer the same acceptance contract as the builder. Ask the builder to map each criterion to changed files and exact check results. Include skipped checks, known limitations, and any prior finding IDs; keep builder-reported evidence distinct from checks run by the lead or reviewer. Require an independent read-only verdict for the pinned revision.
+
+For a material optimization decision, include the baseline, alternatives and like-for-like probe results in the review packet. On the first working slice and when interfaces, dependencies or delivery conditions change, check the affected rows in the [optimization checklist](./project-optimization.md) and add project-specific gaps to the existing PRD or readiness record.
 
 When a material failure recurs, reproduce it and add the smallest deterministic regression check that catches it. Use a fast, scoped hook only if the harness supports it and feedback is needed during editing. If the failure is in agent behavior, add a task case to the skill eval. Keep a brief scoped warning only where a check cannot express the rule, and prune warnings once a check covers them.
 
