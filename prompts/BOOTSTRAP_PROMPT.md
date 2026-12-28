@@ -21,7 +21,7 @@ Follow this exact onboarding and optimization sequence BEFORE writing project co
    Ask me a short, structured set of questions covering:
    - **Install Scope:** Install into this repo only (Project-Local `.agents/skills/` + `.t3/` — recommended default) OR install core skills globally (`~/.agents/skills/`) too?
    - **Account & Quota Priority:** List the active accounts/providers you detected on my machine and ask which account(s) should take heavy coding/review loads vs. which ones to conserve (e.g., Codex-heavy vs. Antigravity/Claude conservation).
-   - **Sectors & Optional Extension Packs:** Based on `[MY PROJECT GOAL]`, recommend which sectors & packs to enable (`3d-spatial` for Sculta/Blender/Three.js, `media-diagrams` for video/diagrams, `appsec-re` for pentest/RE/BLA) and which conditional skills from `registry/skills.manifest.json` (`impeccable`, `awesome-design-md`, `design-mobile-apps`, `react-best-practices`, `graphify`, etc.) actually fit—avoiding bloated or overlapping skills.
+   - **Sectors & Optional Extension Packs:** Based on `[MY PROJECT GOAL]`, recommend which sectors & packs to enable (`3d-spatial` for Sculta/Blender/Three.js, `media-diagrams` for video/diagrams, `appsec-re` for defensive application security checks) and which conditional skills from `registry/skills.manifest.json` actually fit. Reuse existing project checks where they cover the risk.
    - **Experience Mode:** Enable **Learner Mode** (Socratic checkpoints explaining *why* architectural choices are made) or stay in fast **Ship Mode**?
    - **Git & PR Safety Gate:** Confirm Smart Risk-Based Git safety (automatically recommending branches/worktrees + Draft PRs when creating new versions, major refactors, or experiments on existing repos).
 

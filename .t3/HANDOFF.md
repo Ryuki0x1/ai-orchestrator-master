@@ -1,10 +1,10 @@
 # Project Handoff & Executive State Ledger (`.t3/HANDOFF.md`)
 
 ## 1. North Star Goal
-- **Objective:** Maintain and evolve **AI Orchestrator Master (`v1.5.0`)** at `https://github.com/Ryuki0x1/ai-orchestrator-master` — a lean, anti-bloat multi-sector AI Engineering Corporation skill pack, `.t3/` Project OS, curated `skills.sh` audit, adaptive studio branding, and one-shot GitHub bootstrapper.
-- **Current Phase:** Project optimization checklist
-- **Active Branch / PR:** `feat/portable-orchestrator`, based on `5de865b` after the `v1.4.0` release
-- **Next Unfinished Task:** Review the checklist candidate and verify hosted checks before publication.
+- **Objective:** Maintain and evolve **AI Orchestrator Master (`v1.6.0`)** at `https://github.com/Ryuki0x1/ai-orchestrator-master` — a lean, anti-bloat multi-sector AI Engineering Corporation skill pack, `.t3/` Project OS, curated `skills.sh` audit, adaptive studio branding, and one-shot GitHub bootstrapper.
+- **Current Phase:** Defensive audit sub-skill
+- **Active Branch / PR:** `feat/portable-orchestrator`, based on the `v1.5.0` release at `2e9f61d`
+- **Next Unfinished Task:** Complete independent release review and hosted verification.
 
 ## 2. Spec & Artifact Index
 - **Agent Governance:** `AGENTS.md`
@@ -13,8 +13,9 @@
 - **On-Demand Skill Auditor:** `skills/sector-research/references/skill-auditor.md` (`0` L1 tokens)
 - **On-Demand Delivery Playbook:** `skills/orchestrator-master/references/delivery-playbook.md`
 - **On-Demand Optimization Checklist:** `skills/orchestrator-master/references/project-optimization.md`, screened in the PRD or readiness record
+- **On-Demand Defensive Audit:** `skills/sector-qa-security/references/defensive-audit.md`, with adoption evidence in `docs/DEFENSIVE_SECURITY_TOOLS.md`
 - **Studio Assets:** `assets/banner-dark.svg`, `assets/banner-light.svg`, `assets/footer-dark.svg`, `assets/footer-light.svg`
-- **Curated Skill Registry:** `registry/skills.manifest.json` (`v1.5.0`: 5 core / 4 recommended)
+- **Curated Skill Registry:** `registry/skills.manifest.json` (`v1.6.0`: 5 core / 4 recommended)
 - **Public Skills Audit:** `docs/SKILLS_AUDIT.md` (23 evaluated skills including `NVIDIA/SkillEvaluator`)
 - **One-Shot Bootstrap Prompt:** `prompts/BOOTSTRAP_PROMPT.md`
 - **Extension Packs:** `packs/3d-spatial/PACK.md`, `packs/media-diagrams/PACK.md`, `packs/appsec-re/PACK.md`

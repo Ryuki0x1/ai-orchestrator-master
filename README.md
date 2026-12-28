@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="https://github.com/Ryuki0x1/ai-orchestrator-master/actions/workflows/validate.yml"><img src="https://github.com/Ryuki0x1/ai-orchestrator-master/actions/workflows/validate.yml/badge.svg" alt="Validate CI" /></a>
-  <a href="https://github.com/Ryuki0x1/ai-orchestrator-master/releases/tag/v1.5.0"><img src="https://img.shields.io/github/v/release/Ryuki0x1/ai-orchestrator-master?style=flat-square&amp;label=Release&amp;color=0EA5E9&amp;labelColor=0D1117" alt="Release" /></a>
+  <a href="https://github.com/Ryuki0x1/ai-orchestrator-master/releases/tag/v1.6.0"><img src="https://img.shields.io/github/v/release/Ryuki0x1/ai-orchestrator-master?style=flat-square&amp;label=Release&amp;color=0EA5E9&amp;labelColor=0D1117" alt="Release" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-10B981?style=flat-square&amp;labelColor=0D1117" alt="License: MIT" /></a>
   <a href="./skills/orchestrator-master/SKILL.md"><img src="https://img.shields.io/badge/Format-Agent_Skills-38BDF8?style=flat-square&amp;labelColor=0D1117" alt="Format: Agent Skills" /></a>
   <a href="./docs/SKILLS_AUDIT.md"><img src="https://img.shields.io/badge/L1_Overhead-~203_tokens-6366F1?style=flat-square&amp;labelColor=0D1117" alt="L1 Overhead ~203 tokens" /></a>
@@ -121,7 +121,7 @@ See the [delivery playbook](./skills/orchestrator-master/references/delivery-pla
 | **[`sector-research`](./skills/sector-research/SKILL.md)** | Intelligence | Live doc/SDK verification, UI kit scouting, `.t3/specs/RESEARCH_BRIEF.md`, on-demand [`skill-auditor`](./skills/sector-research/references/skill-auditor.md) |
 | **[`sector-design`](./skills/sector-design/SKILL.md)** | Design &amp; UX | Anti-slop trio (`impeccable` + `DESIGN.md` + `web-design-guidelines`), visual QA |
 | **[`sector-engineering`](./skills/sector-engineering/SKILL.md)** | Systems &amp; Code | Web, iOS/Android, Desktop/Linux, APIs, DBs, CI/CD (`ponytail` YAGNI + `tdd`) |
-| **[`sector-qa-security`](./skills/sector-qa-security/SKILL.md)** | Risk-Gated Audit | 3-level audit cost funnel: Gate 0 (`0`-tok scripts) &#8594; Gate 1 (diff) &#8594; Gate 2 (`T3` read-only subagent) |
+| **[`sector-qa-security`](./skills/sector-qa-security/SKILL.md)** | Risk-Gated Audit | Deterministic checks, scoped diff review, independent review for material risk, and an on-demand [defensive audit](./skills/sector-qa-security/references/defensive-audit.md) |
 
 ### Zero-Overhead Extension Packs (`0` tokens until enabled)
 
@@ -129,7 +129,7 @@ See the [delivery playbook](./skills/orchestrator-master/references/delivery-pla
 | :--- | :--- | :--- |
 | **[`packs/3d-spatial`](./packs/3d-spatial/PACK.md)** | 3D / CAD / WebGL | **Sculta** (~1.7 MB Rust/WASM declarative CAD), **Three.js / R3F**, **Blender MCP** |
 | **[`packs/media-diagrams`](./packs/media-diagrams/PACK.md)** | Video / Diagrams | **HyperFrames**, **ibelick/skills**, **Lemo Opuscar**, **Remotion**, **webreel**, **Archify**, **Diagram Design** |
-| **[`packs/appsec-re`](./packs/appsec-re/PACK.md)** | Authorized AppSec &amp; RE | **Claude-BugHunter**, **REA** (`morluto/rea`), **BLA** (`qybaihe/bla`) |
+| **[`packs/appsec-re`](./packs/appsec-re/PACK.md)** | Defensive AppSec | Choose relevant source, dependency, secret, or image checks from the [tooling review](./docs/DEFENSIVE_SECURITY_TOOLS.md) |
 
 ---
 

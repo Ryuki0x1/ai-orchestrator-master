@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Curated, anti-bloat skill manifest for AI Orchestrator Master. External skills are installed selectively per project rather than vendored.",
   "core_orchestrator_skills": [
     {
@@ -43,7 +43,10 @@
       "path": "skills/sector-qa-security/SKILL.md",
       "workspace_path": ".agents/skills/sector-qa-security/SKILL.md",
       "layer": "Independent Gate",
-      "always_install": true
+      "always_install": true,
+      "on_demand_references": [
+        "skills/sector-qa-security/references/defensive-audit.md"
+      ]
     }
   ],
   "curated_external": {
@@ -108,13 +111,6 @@
         "source": "mattpocock/skills",
         "install": "npx skills add mattpocock/skills --skill pr",
         "trigger": "Teams wanting structured Pull Request descriptions (~4.2 KB)",
-        "verdict": "CONDITIONAL"
-      },
-      {
-        "name": "security-audit",
-        "source": "cloudflare/security-audit-skill / skills.sh",
-        "install": "npx skills add <security-audit-package>",
-        "trigger": "Gate 2 high-risk security reviews (auth, payments, public APIs) — avoid stacking with other audit skills",
         "verdict": "CONDITIONAL"
       },
       {
@@ -209,10 +205,16 @@
       {
         "name": "appsec-re",
         "pack_file": "packs/appsec-re/PACK.md",
-        "tools": ["Claude-BugHunter", "REA (morluto/rea)", "BLA (qybaihe/bla)"]
+        "tools": ["Gitleaks", "OSV-Scanner", "Trivy", "Semgrep", "CodeQL"]
       }
     ],
     "do_not_stack": [
+      {
+        "name": "Cloudflare security-audit skill",
+        "source": "cloudflare/security-audit-skill",
+        "verdict": "CONCEPT_ONLY",
+        "reason": "Use the bundled defensive audit sub-skill for scoped evidence and independent review. The external workflow is not part of project onboarding."
+      },
       {
         "name": "NVIDIA/SkillEvaluator (as an agent skill)",
         "source": "NVIDIA/SkillEvaluator",

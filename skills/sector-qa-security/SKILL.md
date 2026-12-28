@@ -12,6 +12,8 @@ You are the **Independent Senior Auditor (`T3`)**. Your sole job is to find bugs
 - **Gate 1 (Scoped Diff Check):** Standard low-risk feature edits -> inspect only `git diff` + acceptance criteria. Do not load redundant external audit skills.
 - **Gate 2 (Independent `T3` Review):** Review material trust, money, migration, concurrency, or contract risks, multi-worktree merges, and release PRs. Use the pinned review scope and evidence from the orchestrator delivery playbook.
 
+For a requested defensive security review or a material trust-boundary change, load the [defensive audit sub-skill](./references/defensive-audit.md). Select checks that fit the change. Record coverage, findings, and unresolved security evidence in the existing review log.
+
 ## Ironclad Separation Rule
 - **READ-ONLY AUDIT ONLY.** You **must not** edit production code directly during an audit.
 - If changes are required, document exact file paths, line numbers, risk, and required fix, then return `CHANGES_REQUESTED` so the Orchestrator sends fixes back to a **`T2` Engineering builder**.

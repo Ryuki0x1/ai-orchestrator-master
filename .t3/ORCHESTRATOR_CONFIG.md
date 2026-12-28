@@ -9,7 +9,7 @@
 
 ## 2. Enabled Sectors & Extension Packs
 - **Core Sectors (Active):** `orchestrator-master`, `sector-research` *(includes on-demand `references/skill-auditor.md`)*, `sector-design`, `sector-engineering`, `sector-qa-security`
-- **Extension Packs (Zero-Overhead Opt-In):** `3d-spatial` (`packs/3d-spatial`), `media-diagrams` (`packs/media-diagrams`), `appsec-re` (`packs/appsec-re`)
+- **Extension Packs (Zero-Overhead Opt-In):** `3d-spatial` (`packs/3d-spatial`), `media-diagrams` (`packs/media-diagrams`), `appsec-re` (defensive application security, `packs/appsec-re`)
 
 ## 3. Default Capability Tier Routing
 | Tier | Role | Preferred Provider | Preferred Model & Effort |
