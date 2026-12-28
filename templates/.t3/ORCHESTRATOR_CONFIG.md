@@ -19,7 +19,7 @@
 - **Optional Extension Packs (0 Tokens Unless Enabled):**
   - `3d-spatial`: `disabled` *(Sculta / Three.js / Blender MCP)*
   - `media-diagrams`: `disabled` *(HyperFrames / ibelick / Lemo Opuscar / Archify)*
-  - `appsec-re`: `disabled` *(Claude-BugHunter / REA / BLA)*
+  - `appsec-re`: `disabled` *(defensive application security checks)*
 
 ## 3. Approved Model & Effort Roster
 
