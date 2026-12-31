@@ -132,6 +132,7 @@ $requiredPaths = @(
     'prompts/BOOTSTRAP_PROMPT.md',
     'docs/SKILLS_AUDIT.md',
     'skills/orchestrator-master/references/delivery-playbook.md',
+    'skills/orchestrator-master/references/spec-driven-architecture.md',
     'skills/orchestrator-master/references/project-optimization.md',
     'skills/sector-qa-security/references/defensive-audit.md',
     'docs/DEFENSIVE_SECURITY_TOOLS.md',

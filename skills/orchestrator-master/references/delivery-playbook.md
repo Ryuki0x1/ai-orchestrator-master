@@ -32,6 +32,8 @@ Verify that the worker can read the handoff, brief, and contract. Share only the
 
 Use existing contract and CI tools. For a new pipeline, establish a reproducible package/build and check baseline before dependent features. Record local runs of CI commands separately from hosted check results.
 
+For a new product or a feature that crosses system boundaries, use the [spec-driven architecture reference](./spec-driven-architecture.md) to record system invariants, assign ownership, order dependencies, and verify one integrated journey early.
+
 ## Align UI direction before expanding
 
 Agree on the target viewport, reference direction, and any requested library. Show one rendered slice of the actual interaction with an identified fixture or backend. Confirm direction before expanding to more surfaces. Exercise the scoped keyboard, focus, loading/empty/error, and reduced-motion behavior where applicable. Use existing primitives when they meet the brief.
@@ -47,6 +49,8 @@ Give the reviewer the same acceptance contract as the builder. Ask the builder t
 For a material optimization decision, include the baseline, alternatives and like-for-like probe results in the review packet. On the first working slice and when interfaces, dependencies or delivery conditions change, check the affected rows in the [optimization checklist](./project-optimization.md) and add project-specific gaps to the existing PRD or readiness record.
 
 When a material failure recurs, reproduce it and add the smallest deterministic regression check that catches it. Use a fast, scoped hook only if the harness supports it and feedback is needed during editing. If the failure is in agent behavior, add a task case to the skill eval. Keep a brief scoped warning only where a check cannot express the rule, and prune warnings once a check covers them.
+
+When an integration failure spans components or resists the first focused fix, use the [triage procedure](./spec-driven-architecture.md#triage-one-integration-failure) to isolate the failing boundary and record sanitized evidence.
 
 When a worker finishes, inspect its actual revision, scope, and evidence before integrating or releasing dependents. When a route fails, follow the [routing reference](./model-routing.md), preserve any partial work, and continue unrelated ready items. If the harness sends completion events, use the event to resume from the handoff. If it offers a documented wait, use that when no work is ready. Resume an existing task where supported and keep one active attempt per owned scope.
 

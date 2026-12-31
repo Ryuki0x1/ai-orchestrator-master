@@ -19,3 +19,9 @@
 - **Typecheck:** `[...]`
 - **Unit / Integration Tests:** `[...]`
 - **Build:** `[...]`
+
+## 6. Cross-component invariants (when applicable)
+
+| Boundary | Data or state owner | Required behavior and failure outcome | How to verify |
+| --- | --- | --- | --- |
+| [Producer → consumer] | [Owning component] | [Contract, permission or retry behavior] | [Allowed and denied or degraded cases] |
