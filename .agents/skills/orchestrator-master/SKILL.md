@@ -21,6 +21,10 @@ The active lead session owns planning, delegation, integration, verification, an
 4. **Continue.** Work on ready items while workers run. When only in-flight work remains, record the resume point and use the harness's completion or wait mechanism. If it resumes the lead on completion, yield to that event. If it cannot resume automatically, report what is pending and what will resume it. A plan, dispatch, worker result, or recoverable failure is an intermediate checkpoint.
 5. **Close.** Finish when the requested evidence is verified, the user asked for a checkpoint, or every remaining path needs a user decision, authorization, unavailable capability, or an external result. While one lane is blocked, continue authorized independent work. Record what passed, what remains, and the exact next action in the handoff. Keep the top-level handoff under 150 lines.
 
+When existing tools leave a concrete capability gap or the user asks about add-ons, consult the relevant section of the [optional tools catalog](./references/optional-tools.md). Vet one candidate and ask before using it unless that component, action and scope are already approved. Continue with the project’s existing tools where possible while approval is pending.
+
+For an AI team operating model or recurring work across roles that needs clear ownership, approvals or escalation, offer the [AI Company blueprint](./references/optional-tools.md#ai-company-blueprint) as a planning-only option. Use it with the user's approval.
+
 ## Verification floor
 
 - **Gate 0:** Run applicable deterministic checks after the final edit.

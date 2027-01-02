@@ -134,6 +134,7 @@ $requiredPaths = @(
     'skills/orchestrator-master/references/delivery-playbook.md',
     'skills/orchestrator-master/references/spec-driven-architecture.md',
     'skills/orchestrator-master/references/project-optimization.md',
+    'skills/orchestrator-master/references/optional-tools.md',
     'skills/sector-qa-security/references/defensive-audit.md',
     'docs/DEFENSIVE_SECURITY_TOOLS.md',
     'skills/sector-research/references/skill-auditor.md',
