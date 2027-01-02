@@ -23,7 +23,7 @@ The active lead session owns planning, delegation, integration, verification, an
 
 When existing tools leave a concrete capability gap or the user asks about add-ons, consult the relevant section of the [optional tools catalog](./references/optional-tools.md). Vet one candidate and ask before using it unless that component, action and scope are already approved. Continue with the project’s existing tools where possible while approval is pending.
 
-For an AI team operating model or a recurring cross-team workflow with unclear ownership, offer the [AI Company blueprint](./references/optional-tools.md#ai-company-blueprint) as a planning-only option. Use it with the user's approval.
+For an AI team operating model or recurring work across roles that needs clear ownership, approvals or escalation, offer the [AI Company blueprint](./references/optional-tools.md#ai-company-blueprint) as a planning-only option. Use it with the user's approval.
 
 ## Verification floor
 
