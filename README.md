@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="https://github.com/Ryuki0x1/ai-orchestrator-master/actions/workflows/validate.yml"><img src="https://github.com/Ryuki0x1/ai-orchestrator-master/actions/workflows/validate.yml/badge.svg" alt="Validate CI" /></a>
-  <a href="https://github.com/Ryuki0x1/ai-orchestrator-master/releases/tag/v1.7.0"><img src="https://img.shields.io/github/v/release/Ryuki0x1/ai-orchestrator-master?style=flat-square&amp;label=Release&amp;color=0EA5E9&amp;labelColor=0D1117" alt="Release" /></a>
+  <a href="https://github.com/Ryuki0x1/ai-orchestrator-master/releases/tag/v1.8.0"><img src="https://img.shields.io/github/v/release/Ryuki0x1/ai-orchestrator-master?style=flat-square&amp;label=Release&amp;color=0EA5E9&amp;labelColor=0D1117" alt="Release" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-10B981?style=flat-square&amp;labelColor=0D1117" alt="License: MIT" /></a>
   <a href="./skills/orchestrator-master/SKILL.md"><img src="https://img.shields.io/badge/Format-Agent_Skills-38BDF8?style=flat-square&amp;labelColor=0D1117" alt="Format: Agent Skills" /></a>
   <a href="./docs/SKILLS_AUDIT.md"><img src="https://img.shields.io/badge/L1_Overhead-~203_tokens-6366F1?style=flat-square&amp;labelColor=0D1117" alt="L1 Overhead ~203 tokens" /></a>
@@ -124,6 +124,10 @@ See the [delivery playbook](./skills/orchestrator-master/references/delivery-pla
 | **[`sector-qa-security`](./skills/sector-qa-security/SKILL.md)** | Risk-Gated Audit | Deterministic checks, scoped diff review, independent review for material risk, and an on-demand [defensive audit](./skills/sector-qa-security/references/defensive-audit.md) |
 
 ### Zero-Overhead Extension Packs (`0` tokens until enabled)
+
+When a task has a tooling gap, the lead can consult the [optional tools catalog](./skills/orchestrator-master/references/optional-tools.md), vet a candidate and ask before using it.
+
+For recurring work across multiple roles, opt into the [AI Company blueprint](./skills/orchestrator-master/references/optional-tools.md#ai-company-blueprint) to map owners, handoffs and approval limits before execution.
 
 | Pack | Trigger | Curated Tooling |
 | :--- | :--- | :--- |

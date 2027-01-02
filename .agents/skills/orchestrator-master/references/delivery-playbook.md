@@ -24,7 +24,7 @@ Stop condition (missing contract, scope conflict, unavailable prerequisite):
 Return (base/head, changed paths, checks/results/skips, remaining risk):
 ```
 
-The lead can draft the brief or ask a reasoning/design scout to return a narrow spec. The lead validates it against the repo and dispatches the builder. When using a lower-cost implementation route, make the branch behavior, interfaces, and fixtures explicit. Assign a capable engineering route for core logic, auth, migrations, or CI. A long brief is rarely needed when examples and boundaries are precise.
+The lead can draft the brief or ask a reasoning/design scout to return a narrow spec. The lead validates it against the repo and dispatches the builder. State the outcome, boundaries and evidence, and leave routine implementation choices to a capable worker. When using a lower-cost implementation route, make the branch behavior, interfaces, and fixtures explicit. Assign a capable engineering route for core logic, auth, migrations, or CI.
 
 Match the procedure to the approved role. A scout returns sources and uncertainties. A builder follows the relevant sector skill and returns a patch and verification evidence. An independent reviewer follows the QA skill and returns a verdict and findings. Name the exact skill file or section if it is readable from the worker checkout. Otherwise include the needed steps, constraints and output format in the prompt. Confirm access before dispatch. Never assume the worker inherited the lead's context or can load a skill by name alone.
 
@@ -32,7 +32,7 @@ Verify that the worker can read the handoff, brief, and contract. Share only the
 
 Use existing contract and CI tools. For a new pipeline, establish a reproducible package/build and check baseline before dependent features. Record local runs of CI commands separately from hosted check results.
 
-For a new product or a feature that crosses system boundaries, use the [spec-driven architecture reference](./spec-driven-architecture.md) to record system invariants, assign ownership, order dependencies, and verify one integrated journey early.
+For a new product or a feature that crosses system boundaries, use the [spec-driven architecture reference](./spec-driven-architecture.md) to record system invariants, link the governing product, design or security decisions, assign ownership, and order dependencies. Before implementation, identify one runnable journey on the intended browser, device, or service and record the fixtures, expected result, and applicable failure or recovery behavior. Verify that journey on the first working slice. If the intended runtime is unavailable, record the gap and what the available substitute can establish.
 
 ## Align UI direction before expanding
 
@@ -46,7 +46,7 @@ Run deterministic checks first. Use a lightweight diff check for ordinary change
 
 Give the reviewer the same acceptance contract as the builder. Ask the builder to map each criterion to changed files and exact check results. Include skipped checks, known limitations, and any prior finding IDs; keep builder-reported evidence distinct from checks run by the lead or reviewer. Require an independent read-only verdict for the pinned revision.
 
-For a material optimization decision, include the baseline, alternatives and like-for-like probe results in the review packet. On the first working slice and when interfaces, dependencies or delivery conditions change, check the affected rows in the [optimization checklist](./project-optimization.md) and add project-specific gaps to the existing PRD or readiness record.
+For a material optimization decision, include the baseline, target, workload, alternatives and like-for-like results in the review packet. Repeat variable measurements and record the applicable behavior regression checks. On the first working slice and when interfaces, dependencies or delivery conditions change, check the affected rows in the [optimization checklist](./project-optimization.md) and add project-specific gaps to the existing PRD or readiness record.
 
 When a material failure recurs, reproduce it and add the smallest deterministic regression check that catches it. Use a fast, scoped hook only if the harness supports it and feedback is needed during editing. If the failure is in agent behavior, add a task case to the skill eval. Keep a brief scoped warning only where a check cannot express the rule, and prune warnings once a check covers them.
 
